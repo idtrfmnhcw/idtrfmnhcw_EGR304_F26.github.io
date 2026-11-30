@@ -115,7 +115,7 @@ J2 provides an eight-pin interface containing digital control signals, analog si
 |---|---|---|---|---|
 | SAFE_OK | RD0 | Output | Digital | Indicates whether the safety conditions permit system operation. |
 | RUN_REQ | RD1 | Output | Digital | Sends the requested run or pause state. |
-| GRIP_CMD | RD2 | Output | Digital | Sends a gripper operation command. |
+| GRIP_CMD | RD2 | Input | Digital | Receives the gripper operation command from the Arm Motion Control subsystem. |
 | OBJ_HELD | RD3 | Input | Digital | Receives feedback indicating whether an object is held. |
 | ARM_IN_POS | RD4 | Input | Digital | Receives feedback indicating whether the robotic arm has reached its required position. |
 | SPEED_SET | RA2 | Output | Analog (DAC) | Provides the requested operating speed as an analog voltage. |
@@ -146,6 +146,15 @@ The UART1 peripheral is configured with the following parameters:
 - Hardware flow control: None
 
 UART communication and the J2 digital/analog interface are separate communication methods.
+
+The original PCB UART connectors J3 and J4 are routed
+to RC2 and RC3.
+
+The final firmware uses RF0 and RF1 for UART debugging
+through the Curiosity Nano's onboard USB CDC interface.
+
+This change is implemented in firmware and MCC.
+The original PCB routing remains unchanged.
 
 #### MCC Configuration Reference
 
