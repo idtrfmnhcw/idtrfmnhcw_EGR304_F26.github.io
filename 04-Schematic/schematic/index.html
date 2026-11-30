@@ -1428,9 +1428,9 @@
 <tr>
 <td>GRIP_CMD</td>
 <td>RD2</td>
-<td>Output</td>
+<td>Input</td>
 <td>Digital</td>
-<td>Sends a gripper operation command.</td>
+<td>Receives the gripper operation command from the Arm Motion Control subsystem.</td>
 </tr>
 <tr>
 <td>OBJ_HELD</td>
@@ -1507,6 +1507,12 @@
 <li>Hardware flow control: None</li>
 </ul>
 <p>UART communication and the J2 digital/analog interface are separate communication methods.</p>
+<p>The original PCB UART connectors J3 and J4 are routed
+to RC2 and RC3.</p>
+<p>The final firmware uses RF0 and RF1 for UART debugging
+through the Curiosity Nano's onboard USB CDC interface.</p>
+<p>This change is implemented in firmware and MCC.
+The original PCB routing remains unchanged.</p>
 <h4 id="mcc-configuration-reference">MCC Configuration Reference</h4>
 <p>The microcontroller pin assignments, GPIO settings, ADC, DAC, UART, and PWM configurations are documented on the following page:</p>
 <p><a href="../../06-MCC-Configuration/index%20%281%29/">View MCC Configuration</a></p>
