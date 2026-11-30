@@ -1115,25 +1115,25 @@
 <th>PIC Pin</th>
 <th>Signal / Function</th>
 <th>Direction</th>
-<th>MCC Peripheral</th>
+<th>Peripheral</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>RA0</td>
-<td>POT_ADC (speed potentiometer)</td>
+<td>POT_ADC</td>
 <td>Input</td>
 <td>ADCC</td>
 </tr>
 <tr>
 <td>RA1</td>
-<td>GRIP_FORCE (gripper force feedback)</td>
+<td>GRIP_FORCE</td>
 <td>Input</td>
 <td>ADCC</td>
 </tr>
 <tr>
 <td>RA2</td>
-<td>SPEED_SET (analog speed command)</td>
+<td>SPEED_SET</td>
 <td>Output</td>
 <td>DAC1</td>
 </tr>
@@ -1162,22 +1162,10 @@
 <td>GPIO</td>
 </tr>
 <tr>
-<td>RC2</td>
-<td>UART_TX</td>
-<td>Output</td>
-<td>UART1</td>
-</tr>
-<tr>
-<td>RC3</td>
-<td>UART_RX</td>
-<td>Input</td>
-<td>UART1</td>
-</tr>
-<tr>
 <td>RC4</td>
 <td>BUZZER_ENABLE</td>
 <td>Output</td>
-<td>PWM1 (16-bit)</td>
+<td>PWM1</td>
 </tr>
 <tr>
 <td>RD0</td>
@@ -1194,7 +1182,7 @@
 <tr>
 <td>RD2</td>
 <td>GRIP_CMD</td>
-<td>Output</td>
+<td>Input</td>
 <td>GPIO</td>
 </tr>
 <tr>
@@ -1216,14 +1204,31 @@
 <td>GPIO</td>
 </tr>
 <tr>
+<td>RF0</td>
+<td>UART_TX</td>
+<td>Output</td>
+<td>UART1</td>
+</tr>
+<tr>
+<td>RF1</td>
+<td>UART_RX</td>
+<td>Input</td>
+<td>UART1</td>
+</tr>
+<tr>
 <td>RF2</td>
 <td>DEBUG_LED</td>
 <td>Output</td>
 <td>GPIO</td>
 </tr>
+<tr>
+<td><img alt="MCC pin assignments, analog and peripheral functions" src="../MCC_02_Pin_Assignment1.png" /></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
 </tbody>
 </table>
-<p><img alt="MCC pin assignments, analog and peripheral functions" src="../MCC_02_Pin_Assignment1.png" /></p>
 <p><em>Figure 2. Pin Manager assignments for UART, ADC, DAC, PWM, and selected digital inputs.</em></p>
 <p><img alt="MCC pin assignments, digital inputs and outputs" src="../MCC_02_Pin_Assignment2.png" /></p>
 <p><em>Figure 3. Additional GPIO input and output assignments for controls, status signals, and debugging.</em></p>
@@ -1237,10 +1242,17 @@
 <p><img alt="MCC DAC1 configuration" src="../MCC_03_DAC.png" /></p>
 <p><em>Figure 5. DAC1 output and voltage-reference configuration.</em></p>
 <h2 id="5-uart-communication-configuration">5. UART Communication Configuration</h2>
-<p><strong>UART1</strong> is configured for <strong>9600 baud, 8 data bits, no parity, and 1 stop bit (8N1)</strong> without hardware flow control. The Pin Manager assigns <strong>RC2 as TX</strong> and <strong>RC3 as RX</strong>.</p>
-<p>These UART connections are intended for communication and debugging. The team's final communication protocol and use of the separate 8-pin digital/analog interface still require agreement and integration testing.</p>
-<p><img alt="MCC UART1 configuration" src="../MCC_04_UART.png" /></p>
-<p><em>Figure 6. UART1 baud rate, frame format, and flow-control settings.</em></p>
+<p>UART1 is configured for 9600 baud, 8 data bits,
+no parity, and one stop bit (8N1).</p>
+<p>RF0 is assigned as UART TX and RF1 as UART RX
+to support the Curiosity Nano's onboard USB CDC interface.</p>
+<p>PuTTY is used to monitor the operating state,
+ADC measurements, DAC commands, and team interface signals.</p>
+<p>UART monitoring has been successfully demonstrated
+on the physical Curiosity Nano.</p>
+<p>UART is used for debugging only. Team communication
+uses the separate eight-pin parallel interface.</p>
+<p><img alt="Final UART Configuration" src="MCC_UART_Final.png" /></p>
 <h2 id="6-pwm-buzzer-control">6. PWM Buzzer Control</h2>
 <p>The <strong>16-bit PWM1</strong> peripheral is enabled and assigned to <strong>RC4 (BUZZER_ENABLE)</strong>, which controls the ULN2003A buzzer driver. The screenshots show the PWM clock sourced from <strong>FOSC (64 MHz)</strong>, with <strong>left-aligned mode</strong> and a requested output frequency of <strong>4 kHz</strong>.</p>
 <p>The displayed initial duty cycle is <strong>0%</strong>, so firmware must set an appropriate duty cycle when an audible warning is required. Actual buzzer output will be verified during hardware testing.</p>
