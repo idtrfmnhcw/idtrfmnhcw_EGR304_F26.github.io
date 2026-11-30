@@ -22,26 +22,25 @@ The system clock is configured to use **HFINTOSC at 64 MHz with a clock divider 
 
 The MCC Pin Manager assigns digital and analog functions to the pins used by the subsystem. The following table summarizes the assignments shown in the screenshots and reflected in the current schematic.
 
-| PIC Pin | Signal / Function | Direction | MCC Peripheral |
+| PIC Pin | Signal / Function | Direction | Peripheral |
 |---|---|---|---|
-| RA0 | POT_ADC (speed potentiometer) | Input | ADCC |
-| RA1 | GRIP_FORCE (gripper force feedback) | Input | ADCC |
-| RA2 | SPEED_SET (analog speed command) | Output | DAC1 |
+| RA0 | POT_ADC | Input | ADCC |
+| RA1 | GRIP_FORCE | Input | ADCC |
+| RA2 | SPEED_SET | Output | DAC1 |
 | RB0 | E_STOP | Input | GPIO |
 | RB1 | START_PAUSE | Input | GPIO |
 | RB2 | LED_GREEN | Output | GPIO |
 | RB3 | LED_RED | Output | GPIO |
-| RC2 | UART_TX | Output | UART1 |
-| RC3 | UART_RX | Input | UART1 |
-| RC4 | BUZZER_ENABLE | Output | PWM1 (16-bit) |
+| RC4 | BUZZER_ENABLE | Output | PWM1 |
 | RD0 | SAFE_OK | Output | GPIO |
 | RD1 | RUN_REQ | Output | GPIO |
-| RD2 | GRIP_CMD | Output | GPIO |
+| RD2 | GRIP_CMD | Input | GPIO |
 | RD3 | OBJ_HELD | Input | GPIO |
 | RD4 | ARM_IN_POS | Input | GPIO |
 | RE0 | DEBUG_SW | Input | GPIO |
+| RF0 | UART_TX | Output | UART1 |
+| RF1 | UART_RX | Input | UART1 |
 | RF2 | DEBUG_LED | Output | GPIO |
-
 ![MCC pin assignments, analog and peripheral functions](MCC_02_Pin_Assignment1.png)
 
 *Figure 2. Pin Manager assignments for UART, ADC, DAC, PWM, and selected digital inputs.*
@@ -70,14 +69,22 @@ RA0 measures the speed-control potentiometer voltage. **RA1** is also assigned a
 
 ## 5. UART Communication Configuration
 
-**UART1** is configured for **9600 baud, 8 data bits, no parity, and 1 stop bit (8N1)** without hardware flow control. The Pin Manager assigns **RC2 as TX** and **RC3 as RX**.
+UART1 is configured for 9600 baud, 8 data bits,
+no parity, and one stop bit (8N1).
 
-These UART connections are intended for communication and debugging. The team's final communication protocol and use of the separate 8-pin digital/analog interface still require agreement and integration testing.
+RF0 is assigned as UART TX and RF1 as UART RX
+to support the Curiosity Nano's onboard USB CDC interface.
 
-![MCC UART1 configuration](MCC_04_UART.png)
+PuTTY is used to monitor the operating state,
+ADC measurements, DAC commands, and team interface signals.
 
-*Figure 6. UART1 baud rate, frame format, and flow-control settings.*
+UART monitoring has been successfully demonstrated
+on the physical Curiosity Nano.
 
+UART is used for debugging only. Team communication
+uses the separate eight-pin parallel interface.
+
+![Final UART Configuration](MCC_UART_Final.png)
 ## 6. PWM Buzzer Control
 
 The **16-bit PWM1** peripheral is enabled and assigned to **RC4 (BUZZER_ENABLE)**, which controls the ULN2003A buzzer driver. The screenshots show the PWM clock sourced from **FOSC (64 MHz)**, with **left-aligned mode** and a requested output frequency of **4 kHz**.
