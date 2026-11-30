@@ -1252,7 +1252,7 @@ ADC measurements, DAC commands, and team interface signals.</p>
 on the physical Curiosity Nano.</p>
 <p>UART is used for debugging only. Team communication
 uses the separate eight-pin parallel interface.</p>
-<p><img alt="Final UART Configuration" src="MCC_UART_Final.png" /></p>
+<p><img alt="Final UART Configuration" src="../MCC_UART_Final.png" /></p>
 <h2 id="6-pwm-buzzer-control">6. PWM Buzzer Control</h2>
 <p>The <strong>16-bit PWM1</strong> peripheral is enabled and assigned to <strong>RC4 (BUZZER_ENABLE)</strong>, which controls the ULN2003A buzzer driver. The screenshots show the PWM clock sourced from <strong>FOSC (64 MHz)</strong>, with <strong>left-aligned mode</strong> and a requested output frequency of <strong>4 kHz</strong>.</p>
 <p>The displayed initial duty cycle is <strong>0%</strong>, so firmware must set an appropriate duty cycle when an audible warning is required. Actual buzzer output will be verified during hardware testing.</p>
