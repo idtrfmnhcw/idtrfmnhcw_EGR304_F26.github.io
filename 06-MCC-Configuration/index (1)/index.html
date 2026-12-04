@@ -1518,7 +1518,10 @@ V_{DAC}=\frac{DAC_{code}}{256}V_{REF}
 to a nominal 3.2 V to provide margin below
 the team's 3.3 V speed-command limit.</p>
 <p>The DAC output is set to zero during
-emergency-stop and non-running conditions.</p>
+emergency-stop and ADC fault conditions.</p>
+<p>During idle and paused states, the speed
+command remains adjustable when safety
+conditions are satisfied.</p>
 <p>Actual DAC voltage must be verified under
 the connected subsystem load.</p>
 <p><img alt="MCC DAC1 configuration" src="../MCC_03_DAC.png" /></p>
