@@ -739,6 +739,30 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#6-final-major-component-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Final Major Component Summary
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Final Major Component Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#component-selection-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Component Selection Summary
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1259,6 +1283,30 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#6-final-major-component-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Final Major Component Summary
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Final Major Component Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#component-selection-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Component Selection Summary
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1336,7 +1384,7 @@
 <hr />
 <h2 id="2-buzzer-audio-alert-selection">2. Buzzer / Audio Alert Selection</h2>
 <p>The Buzzer / Audio Alert component is responsible for providing audible warnings when the robotic system encounters an emergency stop condition or an operating fault.</p>
-<p>According to the subsystem block diagram, the buzzer is controlled by the PIC18F57Q43 microcontroller through the RB4 PWM output.</p>
+<p>In the final design, the buzzer is controlled by the PIC18F57Q43 microcontroller through the RC4 PWM1 output and the ULN2003A driver circuit.</p>
 <p>The selected buzzer should operate with the system's 5V power supply, provide sufficient sound output for laboratory use, and support programmable warning patterns.</p>
 <p>Three potential solutions were evaluated.</p>
 <p><em>Table 2: Buzzer / Audio Alert Component Selection</em></p>
@@ -1351,7 +1399,7 @@
 </thead>
 <tbody>
 <tr>
-<td><img alt="Passive Piezo Buzzer" src="../buzzer_piezo.png" /><br><strong>Option 1.</strong><br>Same Sky CPT-1407-5TH<br>Passive Piezoelectric Buzzer<br>5V, 5mA, 4kHz, 85dB<br><strong>$0.62/each</strong><br><a href="https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CPT-1407-5TH/29292280">Link to Product</a></td>
+<td><img alt="Passive Piezo Buzzer" src="../buzzer_piezo.png" /><br><strong>Option 1.</strong><br>Same Sky CPT-1407-5TH<br>Passive Piezoelectric Buzzer<br>5 Vpp, 5 mA, 4 kHz, 85 dB<br><strong>$0.62/each</strong><br><a href="https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CPT-1407-5TH/29292280">Link to Product</a></td>
 <td>• Compatible with externally generated PWM signals.<br>• Low nominal current consumption of 5mA.<br>• Inexpensive compared with the other options.<br>• Through-hole mounting simplifies PCB assembly.<br>• Supports programmable warning tones and alert patterns.</td>
 <td>• Requires an external oscillating signal to generate sound.<br>• May require additional driver circuitry for reliable operation.<br>• Sound output depends on the selected drive frequency and waveform.<br>• Requires additional PWM configuration in software.</td>
 </tr>
@@ -1373,13 +1421,13 @@
 <p>Compared with the active piezoelectric buzzer, Option 1 provides greater flexibility in generating different warning patterns and tones. Unlike the active buzzer, which contains its own oscillator, the passive buzzer allows the microcontroller to determine the frequency and timing of the warning signal.</p>
 <p>Compared with the magnetic buzzer, Option 1 has significantly lower nominal current consumption, reducing the load on the subsystem's power supply.</p>
 <p>Furthermore, its through-hole package simplifies PCB assembly and its 14mm diameter is suitable for integration into the user control board.</p>
-<p>A suitable driver circuit will be evaluated during schematic design to ensure that the buzzer is driven within its electrical specifications.</p>
+<p>The final design uses a ULN2003A driver controlled by a 4 kHz PWM signal. The actual buzzer voltage waveform and audible output require hardware verification.</p>
 <p>Therefore, Option 1 provides the best overall balance of electrical compatibility, current consumption, cost, and controllability for the robotic system's audible warning function.</p>
 <hr />
 <h2 id="3-buzzer-driver-switching-device-selection">3. Buzzer Driver / Switching Device Selection</h2>
 <p>The buzzer driver is responsible for switching the audible warning device using a PWM control signal from the PIC18F57Q43 microcontroller.</p>
 <p>The selected buzzer, Same Sky CPT-1407-5TH, is an externally driven piezoelectric transducer with a nominal current consumption of 5mA at its specified test conditions.</p>
-<p>The driver should support the 5V buzzer supply, interface with the microcontroller's RB4 PWM signal, and be suitable for integration into the subsystem PCB.</p>
+<p>The driver is designed to support the external 5 V buzzer supply, interface with the microcontroller's RC4 PWM signal, and provide a low-side switching interface on the subsystem PCB.</p>
 <p>Three switching devices were evaluated.</p>
 <p><em>Table 3: Buzzer Driver / Switching Device Selection</em></p>
 <p><strong>Buzzer Driver / Switching Device</strong></p>
@@ -1410,6 +1458,8 @@
 </tbody>
 </table>
 <p><strong>Final Choice (Revised):</strong> ULN2003A Darlington Transistor Array.</p>
+<p><strong>Selected Part:</strong> Texas Instruments ULN2003AN</p>
+<p><a href="https://www.ti.com/lit/ds/symlink/uln2003a.pdf">ULN2003A Datasheet</a></p>
 <p><strong>Rationale:</strong> 
 Following the schematic design review, the original 2N3904 transistor-based buzzer driver was replaced with the ULN2003A Darlington transistor array.</p>
 <p>The updated design uses the PIC18F57Q43 RC4 pin (PWM1OUT1) to generate a 4 kHz PWM signal for the buzzer-control circuit. The ULN2003A provides a low-side switching interface between the microcontroller and the externally powered 5 V buzzer.</p>
@@ -1455,7 +1505,7 @@ Following the schematic design review, the original 2N3904 transistor-based buzz
 <p><strong>Choice:</strong> Option 1: STMicroelectronics L7805CV Linear Voltage Regulator.</p>
 <p><strong>Rationale:</strong> The STMicroelectronics L7805CV was selected because it provides a cost-effective and straightforward method for converting the required 9V input supply into a regulated 5V output.</p>
 <p>The selected regulator provides a fixed 5V output and has a rated current capacity of up to 1.5A, subject to appropriate thermal management.</p>
-<p>In the current design, the PIC18F57Q43 Curiosity Nano is powered separately through USB, while the L7805CV supplies the external buzzer circuit and its proposed minimum-load resistor.</p>
+<p>In the final design, the PIC18F57Q43 Curiosity Nano is powered through USB, while the L7805CV regulates the external 9 V DC input to provide a separate 5 V supply for the buzzer circuit.  The USB and external power circuits share a common ground, while their positive supply rails remain separate.</p>
 <p>This arrangement provides regulated power for the externally powered components while keeping the microcontroller's USB supply separate from the external 5V power rail.</p>
 <p>Compared with the L78M05CV, the L7805CV provides a higher rated output current at a slightly lower unit cost.</p>
 <p>Compared with the L4940V5, the L7805CV offers a simpler and less expensive solution for the required 9V input. Since the subsystem uses a nominal 9V supply, the lower dropout voltage of the L4940V5 is not a significant advantage.</p>
@@ -1549,7 +1599,7 @@ Following the schematic design review, the original 2N3904 transistor-based buzz
 </tr>
 <tr>
 <td>Digital Interfaces</td>
-<td>GPIO and PWM</td>
+<td>GPIO, PWM, and UART</td>
 </tr>
 <tr>
 <td>Analog Interfaces</td>
@@ -1562,71 +1612,85 @@ Following the schematic design review, the original 2N3904 transistor-based buzz
 </tbody>
 </table>
 <h3 id="52-microcontroller-pin-assignment">5.2 Microcontroller Pin Assignment</h3>
-<p>The following table summarizes the proposed microcontroller pin assignments based on the individual block diagram.</p>
+<p>The following table summarizes the final documented
+microcontroller pin assignments based on the revised
+schematic and MCC configuration.</p>
 <p><em>Table 7: PIC18F57Q43 Pin Assignment</em></p>
 <table>
 <thead>
 <tr>
-<th><strong>PIC Pin</strong></th>
-<th><strong>Signal Name</strong></th>
-<th><strong>Direction</strong></th>
-<th><strong>Function</strong></th>
+<th>PIC Pin</th>
+<th>Signal Name</th>
+<th>Direction</th>
+<th>Peripheral / Function</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>RA0</td>
+<td>POT_ADC</td>
+<td>Analog Input</td>
+<td>ADCC - Speed adjustment</td>
+</tr>
+<tr>
+<td>RA1</td>
+<td>GRIP_FORCE</td>
+<td>Analog Input</td>
+<td>ADCC - Grip force feedback</td>
+</tr>
+<tr>
+<td>RA2</td>
+<td>SPEED_SET</td>
+<td>Analog Output</td>
+<td>DAC1 - Speed command</td>
+</tr>
+<tr>
 <td>RB0</td>
 <td>E_STOP</td>
 <td>Digital Input</td>
-<td>Emergency stop button</td>
+<td>Emergency stop</td>
 </tr>
 <tr>
 <td>RB1</td>
 <td>START_PAUSE</td>
 <td>Digital Input</td>
-<td>Start/Pause button</td>
-</tr>
-<tr>
-<td>RA0/ANA0</td>
-<td>SPEED_KNOB</td>
-<td>Analog Input</td>
-<td>Speed control potentiometer</td>
+<td>Start/Pause control</td>
 </tr>
 <tr>
 <td>RB2</td>
-<td>GREEN_LED</td>
+<td>LED_GREEN</td>
 <td>Digital Output</td>
-<td>Normal operation indicator</td>
+<td>Operating status</td>
 </tr>
 <tr>
 <td>RB3</td>
-<td>RED_LED</td>
+<td>LED_RED</td>
 <td>Digital Output</td>
-<td>Fault/Emergency stop indicator</td>
+<td>Stop and warning status</td>
 </tr>
 <tr>
-<td>RB4</td>
-<td>BUZZER_PWM</td>
+<td>RC4</td>
+<td>BUZZER_ENABLE</td>
 <td>PWM Output</td>
-<td>Audible warning control</td>
+<td>PWM1 - Buzzer control</td>
 </tr>
 <tr>
 <td>RD0</td>
 <td>SAFE_OK</td>
 <td>Digital Output</td>
-<td>Safety status signal</td>
+<td>Safety status</td>
 </tr>
 <tr>
 <td>RD1</td>
 <td>RUN_REQ</td>
 <td>Digital Output</td>
-<td>System run request</td>
+<td>Run request</td>
 </tr>
 <tr>
 <td>RD2</td>
 <td>GRIP_CMD</td>
-<td>Digital Output</td>
-<td>Gripper control command</td>
+<td>Digital Input</td>
+<td>Gripper command monitoring</td>
 </tr>
 <tr>
 <td>RD3</td>
@@ -1641,32 +1705,54 @@ Following the schematic design review, the original 2N3904 transistor-based buzz
 <td>Arm position feedback</td>
 </tr>
 <tr>
-<td>RA2/DAC1</td>
-<td>SPEED_SET</td>
-<td>Analog Output</td>
-<td>Speed command to other subsystems</td>
+<td>RE0</td>
+<td>DEBUG_SW</td>
+<td>Digital Input</td>
+<td>Debug switch</td>
 </tr>
 <tr>
-<td>RA1/ANA1</td>
-<td>GRIP_FORCE</td>
-<td>Analog Input</td>
-<td>Gripper force feedback</td>
+<td>RF0</td>
+<td>UART_TX</td>
+<td>Digital Output</td>
+<td>UART1 - USB CDC</td>
+</tr>
+<tr>
+<td>RF1</td>
+<td>UART_RX</td>
+<td>Digital Input</td>
+<td>UART1 - USB CDC</td>
+</tr>
+<tr>
+<td>RF2</td>
+<td>DEBUG_LED</td>
+<td>Digital Output</td>
+<td>Diagnostic indicator</td>
 </tr>
 </tbody>
 </table>
-<p>These assignments are based on the current individual block diagram. The final physical pin connections and peripheral configurations will be verified during schematic design and MPLAB Code Configurator setup.</p>
+<p>UART1 is configured at 9600 baud, 8 data bits,
+no parity, and one stop bit (8N1).</p>
+<p>The RF0 and RF1 assignments support USB CDC
+monitoring through PuTTY. The RC2 and RC3 connections
+shown in the schematic are separate physical UART
+connection points and are not the active USB CDC
+interface.</p>
+<p>For detailed peripheral settings, refer to the
+<a href="../../06-MCC-Configuration/index%20%281%29/">MCC Configuration</a>.
+.</p>
 <h3 id="53-team-connector-pin-assignment">5.3 Team Connector Pin Assignment</h3>
-<p>The User Controls &amp; Safety subsystem communicates with other team subsystems through an 8-pin connector.</p>
-<p>The connector includes digital control signals, analog signals, and a common ground connection.</p>
+<p>The User Controls &amp; Safety subsystem communicates
+with other subsystems through the J2 eight-pin
+parallel interface.</p>
 <p><em>Table 8: Team Connector Pin Assignment</em></p>
 <table>
 <thead>
 <tr>
-<th><strong>Connector Pin</strong></th>
-<th><strong>Signal Name</strong></th>
-<th><strong>PIC Pin</strong></th>
-<th><strong>Direction</strong></th>
-<th><strong>Signal Type</strong></th>
+<th>Connector Pin</th>
+<th>Signal Name</th>
+<th>PIC Pin</th>
+<th>Direction</th>
+<th>Signal Type</th>
 </tr>
 </thead>
 <tbody>
@@ -1688,7 +1774,7 @@ Following the schematic design review, the original 2N3904 transistor-based buzz
 <td>3</td>
 <td>GRIP_CMD</td>
 <td>RD2</td>
-<td>Output</td>
+<td>Input</td>
 <td>Digital</td>
 </tr>
 <tr>
@@ -1708,14 +1794,14 @@ Following the schematic design review, the original 2N3904 transistor-based buzz
 <tr>
 <td>6</td>
 <td>SPEED_SET</td>
-<td>RA2/DAC1</td>
+<td>RA2</td>
 <td>Output</td>
 <td>Analog</td>
 </tr>
 <tr>
 <td>7</td>
 <td>GRIP_FORCE</td>
-<td>RA1/ANA1</td>
+<td>RA1</td>
 <td>Input</td>
 <td>Analog</td>
 </tr>
@@ -1728,20 +1814,109 @@ Following the schematic design review, the original 2N3904 transistor-based buzz
 </tr>
 </tbody>
 </table>
-<p>The connector assignments follow the current subsystem block diagram and will be confirmed with the team before final PCB design.</p>
-<p>The connector ground provides a common reference for digital and analog communication between the subsystems.</p>
+<p>The interface exchanges digital commands, operating
+status, analog speed commands, and grip-force feedback.</p>
+<p>All connected subsystems require a common ground
+reference for reliable digital and analog communication.</p>
+<p>UART communication is used separately for firmware
+debugging and system monitoring.</p>
 <h3 id="54-design-considerations">5.4 Design Considerations</h3>
-<p>The final PCB and firmware design must verify the following:</p>
+<p>The final component selection considers the following
+electrical and implementation requirements:</p>
 <ul>
-<li>Digital input pins are configured with appropriate pull-up or pull-down resistors.</li>
-<li>Analog input signals remain within the microcontroller's permitted voltage range.</li>
-<li>PWM output is correctly configured through the microcontroller's peripheral pin selection system.</li>
-<li>The selected buzzer driver supports the required load and control signal.</li>
-<li>The USB-powered microcontroller and externally powered buzzer circuit share a common ground without directly connecting their separate 5V supply outputs.</li>
-<li>The emergency stop function is evaluated for the required safety behavior. A software-only emergency stop signal must not be treated as a guaranteed hardware power-disconnection mechanism.</li>
-<li>Team connector signal directions and physical pin numbering are confirmed before PCB fabrication.</li>
+<li>Compatibility with 5 V microcontroller logic.</li>
+<li>Appropriate pull-up resistors and input filtering.</li>
+<li>ADC and DAC voltage range compatibility.</li>
+<li>PWM compatibility with the passive piezo buzzer.</li>
+<li>Separation of USB and external power supply rails.</li>
+<li>Common ground between connected subsystems.</li>
+<li>Consistent schematic and MCC pin assignments.</li>
+<li>Accessible connectors and test points for debugging.</li>
 </ul>
-<p>The final pin assignments will be validated during hardware integration and testing.</p>
+<p>The emergency-stop function uses firmware-based
+monitoring and does not provide an independent
+hardware power-disconnection mechanism.</p>
+<p>Physical verification results and remaining limitations
+are documented in the PCB Design section.</p>
+<hr />
+<h2 id="6-final-major-component-summary">6. Final Major Component Summary</h2>
+<p>The following table summarizes the major components
+specified in the revised User Controls &amp; Safety
+subsystem design.</p>
+<p><em>Table 9: Final Major Component Summary</em></p>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Component</th>
+<th>Manufacturer / Part Number</th>
+<th>Key Specifications</th>
+<th>Function</th>
+<th>Datasheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>Microcontroller Development Board</td>
+<td>Microchip DM164150</td>
+<td>PIC18F57Q43, 5 V logic, 64 MHz configured clock</td>
+<td>Subsystem control, ADC, DAC, PWM, and GPIO</td>
+<td><a href="https://ww1.microchip.com/downloads/en/DeviceDoc/PIC18F57Q43-Curiosity-Nano-HW-UserGuide-DS40002186B.pdf">User Guide</a></td>
+</tr>
+<tr>
+<td>U2</td>
+<td>Linear Voltage Regulator</td>
+<td>STMicroelectronics L7805CV</td>
+<td>5 V output, TO-220</td>
+<td>External power regulation</td>
+<td><a href="https://www.st.com/resource/en/datasheet/l78.pdf">Datasheet</a></td>
+</tr>
+<tr>
+<td>U3</td>
+<td>Darlington Driver Array</td>
+<td>Texas Instruments ULN2003AN</td>
+<td>7-channel low-side driver, DIP-16</td>
+<td>PWM buzzer driver</td>
+<td><a href="https://www.ti.com/lit/ds/symlink/uln2003a.pdf">Datasheet</a></td>
+</tr>
+<tr>
+<td>BZ1</td>
+<td>Passive Piezoelectric Buzzer</td>
+<td>Same Sky CPT-1407-5TH</td>
+<td>5 Vpp, 5 mA, 4 kHz, 85 dB</td>
+<td>Audible warning</td>
+<td><a href="https://www.sameskydevices.com/product/resource/cpt-1407-5th.pdf">Datasheet</a></td>
+</tr>
+<tr>
+<td>RV1</td>
+<td>Rotary Potentiometer</td>
+<td>Bourns PTV09A-4015F-B103</td>
+<td>10 kOhm, linear taper</td>
+<td>User speed adjustment</td>
+<td><a href="https://www.bourns.com/docs/product-datasheets/PTV09.pdf">Datasheet</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="component-selection-summary">Component Selection Summary</h3>
+<p>The selected components provide a modular solution
+for user control, emergency-stop monitoring, analog
+speed adjustment, operating status indication, and
+subsystem communication.</p>
+<p>The PIC18F57Q43 provides the required digital and
+analog peripherals, while the L7805CV and ULN2003A
+support the external buzzer circuit.</p>
+<p>Compared with the initial design, the revised design
+incorporates an integrated buzzer driver, updated
+peripheral assignments, and dedicated communication
+and debugging interfaces.</p>
+<p>The complete component list, reference designators,
+quantities, and estimated costs are available in the
+<a href="../../03-BOM/BOM/">Bill of Materials</a>.</p>
+<p>Part numbers in the design documentation represent
+the specified components. Any substitutions made
+during physical assembly should be reflected in
+the final Bill of Materials.</p>
 
 
 
