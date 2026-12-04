@@ -291,3 +291,22 @@ control, and subsystem communication.
 - [MCC Configuration](../06-MCC-Configuration/index%20%281%29.md)
 - [Schematic Design](../04-Schematic/schematic.md)
 - [PCB Design](../07-PCB-Design/index.md)
+
+
+### Complete MPLAB X Project
+
+The complete MPLAB X project includes the final
+Revision B application firmware, MCC-generated
+peripheral drivers, project configuration files,
+and build outputs.
+
+| Development Environment | Version |
+| --- | --- |
+| MPLAB X IDE | v6.35 |
+| XC8 Compiler | v4.00 |
+| Microcontroller | PIC18F57Q43 |
+| Firmware | Revision B |
+| Test Mode | 3 |
+
+- [Download Final MPLAB X Project ZIP](Team107_UserControls_Final.zip)
+
