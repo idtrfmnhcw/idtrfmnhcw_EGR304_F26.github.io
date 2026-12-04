@@ -33,7 +33,7 @@ The existing microcontroller, user controls,
 status indicators, team interfaces, and test
 points are retained.
 
-- [Download Hardware V2.0 KiCad Project](EGR304_Hardware_V2_Full(2).zip)
+- [Download Hardware V2.0 KiCad Project](EGR304_Hardware_V2_Final.zip)
 
 ## 3. H-Bridge Buzzer Driver
 
@@ -257,7 +257,7 @@ been manufactured or physically verified.
 
 ## Resources
 
-- [Hardware V2.0 KiCad Project](EGR304_Hardware_V2_Full.zip)
+- [Download Hardware V2.0 KiCad Project](EGR304_Hardware_V2_Final.zip)
 - [DRV8838 Datasheet](https://www.ti.com/lit/ds/symlink/drv8838.pdf)
 - [CPT-1407-5TH Datasheet](https://www.sameskydevices.com/product/resource/cpt-1407-5th.pdf)
 - [L7805CV Datasheet](https://www.st.com/resource/en/datasheet/l78.pdf)
