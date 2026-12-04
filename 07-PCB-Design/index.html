@@ -1144,6 +1144,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#fabricated-pcb-before-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fabricated PCB Before Assembly
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#assembled-pcb-top-view" class="md-nav__link">
     <span class="md-ellipsis">
       Assembled PCB — Top View
@@ -1228,9 +1237,45 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#status-indicator-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      Status Indicator Verification
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#buzzer-verification" class="md-nav__link">
     <span class="md-ellipsis">
       Buzzer Verification
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#team-communication-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      Team Communication Verification
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uart-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      UART Verification
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functional-verification-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functional Verification Summary
     </span>
   </a>
   
@@ -1263,6 +1308,30 @@
   <a href="#current-status-and-future-improvements" class="md-nav__link">
     <span class="md-ellipsis">
       Current Status and Future Improvements
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Current Status and Future Improvements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#future-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Future Improvements
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conclusion
     </span>
   </a>
   
@@ -1305,8 +1374,8 @@
 <strong>Course:</strong> EGR 304 — Embedded Systems Design<br />
 <strong>Design:</strong> User Controls and Safety Subsystem<br />
 <strong>Current Revision:</strong> A.1<br />
-<strong>Updated:</strong> November 25, 2026<br />
-<strong>Status:</strong> PCB Fabricated — Hardware Assembly and Subsystem Verification in Progress</p>
+<strong>Updated:</strong> December 4, 2026<br />
+<strong>Status:</strong> PCB Fabricated, Assembled, and Functionally Tested</p>
 <hr />
 <h2 id="1-design-overview">1. Design Overview</h2>
 <p>This PCB was designed using KiCad 10.0 for the EGR 304 Embedded Systems Design project.</p>
@@ -1317,7 +1386,8 @@
 <li><strong>User Controls:</strong> Emergency stop, start/pause buttons, and speed-adjustment potentiometer.</li>
 <li><strong>Status Indicators:</strong> Green, red, and debugging LEDs.</li>
 <li><strong>Buzzer Driver:</strong> ULN2003A driver circuit.</li>
-<li><strong>Team Interface:</strong> Digital control signals, analog signals, and UART communication.</li>
+<li><strong>Team Interface:</strong> Digital and analog control signals through J2.</li>
+<li><strong>UART Debugging:</strong> USB CDC monitoring through the Curiosity Nano.</li>
 <li><strong>Debugging:</strong> Dedicated test points for circuit verification.</li>
 </ul>
 <hr />
@@ -1483,7 +1553,10 @@ have been generated using KiCad 10.0.</p>
 <p><a href="EGR304_User_Controls_RevA1_Gerber.zip">Download Gerber and NC Drill ZIP</a></p>
 <p><strong>Status:</strong> PCB manufacturing completed.</p>
 <p>The Gerber and NC Drill files are retained as the manufacturing reference for PCB Revision A.1.</p>
-<p>The fabricated PCB is currently being assembled and evaluated through individual subsystem hardware verification.</p>
+<p>The fabricated PCB has been assembled and used
+for individual subsystem hardware and firmware testing.</p>
+<p>The Gerber and NC Drill files are retained as
+the manufacturing reference for PCB Revision A.1.</p>
 <hr />
 <h2 id="9-jlcpcb-dfm-verification">9. JLCPCB DFM Verification</h2>
 <h3 id="dfm-check-results">DFM Check Results</h3>
@@ -1528,26 +1601,44 @@ and silkscreen line width.</p>
 </tr>
 <tr>
 <td>Component Assembly</td>
-<td>In Progress</td>
+<td>Completed</td>
 </tr>
 <tr>
-<td>Individual Hardware Verification</td>
-<td>In Progress</td>
+<td>Individual Hardware Testing</td>
+<td>Passed</td>
 </tr>
 <tr>
-<td>Team Integration</td>
-<td>Pending</td>
+<td>Firmware Execution</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>UART Monitoring</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Team Communication</td>
+<td>Passed</td>
 </tr>
 </tbody>
 </table>
-<p>The PCB has been manufactured and received for physical assembly and testing.</p>
-<p>The initial DFM analysis identified silkscreen-related warnings. These results are retained as part of the manufacturing documentation.</p>
-<p>Final hardware functionality will be evaluated through subsystem verification.</p>
+<p>The PCB was successfully manufactured and assembled.</p>
+<p>The initial DFM analysis identified silkscreen-related
+warnings. These results are retained as part of
+the manufacturing documentation.</p>
+<p>The assembled PCB was subsequently used for
+hardware testing and firmware verification.</p>
 <hr />
 <hr />
 <h2 id="10-physical-pcb-assembly">10. Physical PCB Assembly</h2>
 <p>The fabricated PCB integrates the PIC18F57Q43 Curiosity Nano with the power regulation circuit, user controls, status indicators, buzzer driver, and team communication interfaces.</p>
 <p>The physical assembly process includes component placement, polarity verification, soldering, and inspection of electrical connections.</p>
+<h3 id="fabricated-pcb-before-assembly">Fabricated PCB Before Assembly</h3>
+<p><img alt="Raw PCB Top View" src="PCB_Raw_Top.jpeg" /></p>
+<p><em>Figure: Top view of the fabricated PCB
+before component installation.</em></p>
+<p><img alt="Raw PCB Bottom View" src="PCB_Raw_Bottom.jpeg" /></p>
+<p><em>Figure: Bottom view of the fabricated PCB
+before soldering and assembly.</em></p>
 <h3 id="assembled-pcb-top-view">Assembled PCB — Top View</h3>
 <p><img alt="Assembled PCB Top View" src="PCB_Assembled_Top.jpeg" /></p>
 <p><em>Figure: Top view of the fabricated PCB showing the installed components and subsystem interfaces.</em></p>
@@ -1556,8 +1647,11 @@ and silkscreen line width.</p>
 <p><em>Figure: Bottom view of the fabricated PCB showing through-hole solder joints and electrical connections.</em></p>
 <hr />
 <h2 id="11-power-supply-verification">11. Power Supply Verification</h2>
-<p>The power supply verification evaluates the external DC input, fuse protection, regulated 5 V output, and common ground connections.</p>
-<p>TP4 is used as the measurement ground reference after confirming continuity between TP3 and TP4.</p>
+<p>The power supply verification evaluates the
+external DC input, fuse protection, regulated
+5 V output, and common ground connections.</p>
+<p>TP4 is designated as the measurement ground
+reference.</p>
 <h3 id="power-verification-results">Power Verification Results</h3>
 <table>
 <thead>
@@ -1566,59 +1660,60 @@ and silkscreen line width.</p>
 <th>Measurement Points</th>
 <th>Expected Result</th>
 <th>Measured Result</th>
-<th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Fused Input Voltage</td>
 <td>TP1 - TP4</td>
-<td>Applied DC input voltage</td>
-<td>TBD</td>
-<td>Pass</td>
+<td>Nominal 9 V DC</td>
+<td>Not recorded</td>
 </tr>
 <tr>
 <td>Regulated Output</td>
 <td>TP2 - TP4</td>
 <td>Approximately 5 V</td>
-<td>TBD</td>
-<td>Pass</td>
+<td>Not recorded</td>
 </tr>
 <tr>
 <td>Ground Continuity</td>
 <td>TP3 - TP4</td>
-<td>Continuity</td>
-<td>TBD</td>
-<td>Pass</td>
+<td>Electrical continuity</td>
+<td>Not recorded</td>
 </tr>
 <tr>
 <td>Supply Short Check</td>
 <td>TP2 - TP4</td>
-<td>No short circuit</td>
-<td>TBD</td>
-<td>Pass</td>
+<td>No unintended short</td>
+<td>Not recorded</td>
 </tr>
 <tr>
 <td>Team Connector Ground</td>
 <td>J2 GND - TP4</td>
-<td>Continuity</td>
-<td>TBD</td>
-<td>Pass</td>
+<td>Electrical continuity</td>
+<td>Not recorded</td>
 </tr>
 <tr>
 <td>Nano Target Voltage</td>
 <td>VTG - GND</td>
 <td>Approximately 5 V</td>
-<td>TBD</td>
-<td>Pass</td>
+<td>Not recorded</td>
 </tr>
 </tbody>
 </table>
-<p>Continuity and resistance measurements are performed with the external power supply and USB connection disconnected.</p>
-<p>The measured results will be recorded following physical hardware verification.</p>
+<p>Firmware execution and buzzer operation were
+demonstrated during subsystem testing.</p>
+<p>However, successful operation does not replace
+quantitative voltage and current measurements.</p>
+<p>Continuity and resistance measurements must
+be performed with the USB and external power
+supplies disconnected.</p>
 <hr />
 <h2 id="12-subsystem-functional-verification">12. Subsystem Functional Verification</h2>
-<p>The individual subsystem verification evaluates the physical implementation of the user controls, safety monitoring, speed adjustment, status indicators, and audible warning functions.</p>
+<p>The User Controls &amp; Safety subsystem successfully
+passed individual functional verification and
+demonstrated communication with the other
+robotic subsystems.</p>
 <h3 id="emergency-stop-and-safety-control">Emergency Stop and Safety Control</h3>
 <table>
 <thead>
@@ -1631,26 +1726,37 @@ and silkscreen line width.</p>
 <tbody>
 <tr>
 <td>Normal E-Stop Condition</td>
-<td>E_STOP signal LOW</td>
-<td>Pending</td>
+<td>E_STOP = 0</td>
+<td>Pass</td>
 </tr>
 <tr>
 <td>Triggered E-Stop Condition</td>
-<td>E_STOP signal HIGH</td>
-<td>Pending</td>
+<td>E_STOP = 1</td>
+<td>Pass</td>
 </tr>
 <tr>
 <td>Safety Output</td>
-<td>SAFE_OK changes according to the safety condition</td>
-<td>Pending</td>
+<td>SAFE_OK disabled during E-Stop</td>
+<td>Pass</td>
 </tr>
 <tr>
 <td>Run Request</td>
-<td>RUN_REQ is disabled during an E-Stop condition</td>
-<td>Pending</td>
+<td>RUN_REQ disabled during E-Stop</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Restart Prevention</td>
+<td>New Start command required</td>
+<td>Pass</td>
 </tr>
 </tbody>
 </table>
+<p>The emergency-stop function successfully
+monitors stop requests and updates the
+safety and operating states.</p>
+<p>This function provides firmware-based
+safety monitoring rather than an independent
+safety-rated hardware shutdown mechanism.</p>
 <h3 id="startpause-control">Start/Pause Control</h3>
 <table>
 <thead>
@@ -1663,24 +1769,35 @@ and silkscreen line width.</p>
 <tbody>
 <tr>
 <td>SW2 Released</td>
-<td>Digital input HIGH</td>
-<td>Pending</td>
+<td>GPIO HIGH</td>
+<td>Pass</td>
 </tr>
 <tr>
 <td>SW2 Pressed</td>
-<td>Digital input LOW</td>
-<td>Pending</td>
+<td>GPIO LOW</td>
+<td>Pass</td>
 </tr>
 <tr>
-<td>Run/Pause Command</td>
-<td>Firmware updates the requested operating state</td>
-<td>Pending</td>
+<td>Start Command</td>
+<td>RUN_REQ enabled when safe</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Pause Command</td>
+<td>RUN_REQ disabled</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Run-State Control</td>
+<td>Correct operating-state transition</td>
+<td>Pass</td>
 </tr>
 </tbody>
 </table>
+<p>The Start/Pause control successfully updates
+the requested operating state through the
+application firmware.</p>
 <h3 id="speed-adjustment-and-analog-verification">Speed Adjustment and Analog Verification</h3>
-<p>The potentiometer RV1 generates an adjustable analog input voltage for the RA0 ADC channel.</p>
-<p>The microcontroller processes the speed request and generates an analog speed command through the RA2 DAC output.</p>
 <table>
 <thead>
 <tr>
@@ -1694,52 +1811,224 @@ and silkscreen line width.</p>
 <tr>
 <td>TP6</td>
 <td>POT_ADC</td>
-<td>Adjustable analog voltage</td>
-<td>Pending</td>
+<td>Adjustable analog input</td>
+<td>Pass</td>
 </tr>
 <tr>
 <td>TP7</td>
 <td>GRIP_FORCE</td>
-<td>Analog feedback input</td>
-<td>Pending</td>
+<td>Analog feedback reception</td>
+<td>Pass</td>
 </tr>
 <tr>
 <td>TP8</td>
 <td>SPEED_SET</td>
-<td>Adjustable DAC output voltage</td>
-<td>Pending</td>
+<td>Adjustable analog output</td>
+<td>Pass</td>
 </tr>
 </tbody>
 </table>
-<h3 id="buzzer-verification">Buzzer Verification</h3>
-<p>The RC4 PWM output controls the ULN2003A driver circuit to generate an audible warning.</p>
+<p>The subsystem successfully reads the
+potentiometer input, processes grip-force
+feedback, and generates an adjustable
+analog speed command.</p>
+<p>The DAC output is software-limited to a
+calculated maximum of approximately 3.184 V
+with a nominal 5 V reference.</p>
+<h3 id="status-indicator-verification">Status Indicator Verification</h3>
 <table>
 <thead>
 <tr>
-<th>Test</th>
-<th>Expected Result</th>
+<th>Component</th>
+<th>Function</th>
 <th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>PWM Frequency</td>
-<td>Approximately 4 kHz</td>
-<td>Pending</td>
+<td>D1</td>
+<td>Green operating-status LED</td>
+<td>Pass</td>
 </tr>
 <tr>
-<td>Buzzer Enabled</td>
-<td>Audible warning</td>
-<td>Pending</td>
+<td>D2</td>
+<td>Red warning-status LED</td>
+<td>Pass</td>
 </tr>
 <tr>
-<td>Buzzer Disabled</td>
-<td>No audible warning</td>
-<td>Pending</td>
+<td>D3</td>
+<td>Debug indicator LED</td>
+<td>Pass</td>
 </tr>
 </tbody>
 </table>
-<p>The final subsystem verification results will be updated following physical testing and instructor evaluation.</p>
+<p>The LEDs successfully provide visual feedback
+for operating, warning, and debugging states.</p>
+<h3 id="buzzer-verification">Buzzer Verification</h3>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PWM Configuration</td>
+<td>4 kHz</td>
+</tr>
+<tr>
+<td>Buzzer Audible Output</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ULN2003A Driver Operation</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>JP1 Physical Connection</td>
+<td>Subsequently damaged</td>
+</tr>
+</tbody>
+</table>
+<p>The buzzer circuit successfully generated
+audible warnings during functional testing.</p>
+<p>However, the JP1 connector pin was subsequently
+damaged by accidental physical impact,
+affecting connection reliability.</p>
+<p>This limitation is associated with mechanical
+connector damage rather than a demonstrated
+failure of the original buzzer circuit design.</p>
+<h3 id="team-communication-verification">Team Communication Verification</h3>
+<p>The subsystem successfully transmitted and
+received digital and analog signals through
+the J2 team communication interface.</p>
+<p>All signal directions are defined relative
+to the User Controls &amp; Safety subsystem.</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>PIC Pin</th>
+<th>Direction</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAFE_OK</td>
+<td>RD0</td>
+<td>Output</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>RUN_REQ</td>
+<td>RD1</td>
+<td>Output</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>GRIP_CMD</td>
+<td>RD2</td>
+<td>Input</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>OBJ_HELD</td>
+<td>RD3</td>
+<td>Input</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ARM_IN_POS</td>
+<td>RD4</td>
+<td>Input</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>SPEED_SET</td>
+<td>RA2</td>
+<td>Analog Output</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>GRIP_FORCE</td>
+<td>RA1</td>
+<td>Analog Input</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>Common Reference</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p>The communication interface successfully
+exchanges operating commands, safety status,
+speed references, and feedback information
+with the other robotic subsystems.</p>
+<h3 id="uart-verification">UART Verification</h3>
+<p>UART1 communication was successfully
+demonstrated through the Curiosity Nano
+USB CDC interface using PuTTY.</p>
+<p>The diagnostic output provides real-time
+monitoring of operating states, ADC readings,
+DAC values, team communication signals,
+and firmware events.</p>
+<h3 id="functional-verification-summary">Functional Verification Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Functional Block</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Emergency Stop</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Start/Pause Control</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Speed Adjustment</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>ADC and DAC Functions</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Status Indicators</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Buzzer Operation</td>
+<td>Pass before JP1 damage</td>
+</tr>
+<tr>
+<td>Team Signal Transmission</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Team Signal Reception</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>UART Monitoring</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p>The functional verification demonstrated
+successful operation of the User Controls
+&amp; Safety subsystem and its ability to
+exchange signals with the other robotic
+subsystems.</p>
 <h3 id="physical-assembly-inspection">Physical Assembly Inspection</h3>
 <p>The following items are inspected during the hardware assembly process:</p>
 <ul>
@@ -1765,20 +2054,36 @@ and silkscreen line width.</p>
 <hr />
 <hr />
 <h2 id="current-status-and-future-improvements">Current Status and Future Improvements</h2>
-<p>PCB Revision A.1 has progressed from the design and manufacturing stage to physical hardware assembly and individual subsystem verification.</p>
-<p>The remaining work includes:</p>
-<ol>
-<li>Completing component assembly and solder joint inspection.</li>
-<li>Recording measured power supply voltages.</li>
-<li>Verifying microcontroller programming and GPIO operation.</li>
-<li>Testing emergency-stop and start/pause functionality.</li>
-<li>Verifying ADC, DAC, and PWM operation.</li>
-<li>Evaluating the team communication interface.</li>
-<li>Completing the instructor-required subsystem check-off.</li>
-<li>Integrating the subsystem with the other robotic subsystems.</li>
-<li>Updating the schematic, PCB, and firmware documentation if hardware modifications are required.</li>
-</ol>
-<p>The final hardware verification results will be documented after testing.</p>
+<p>PCB Revision A.1 has successfully completed
+design, manufacturing, assembly, and
+subsystem functional verification.</p>
+<p>The subsystem successfully demonstrated
+user control, emergency-stop monitoring,
+speed adjustment, status indication,
+UART monitoring, and bidirectional
+team communication.</p>
+<p>The primary remaining hardware limitation
+is the physical damage to the JP1 connector.</p>
+<h3 id="future-improvements">Future Improvements</h3>
+<ul>
+<li>Improve mechanical protection of JP1.</li>
+<li>Use lower-profile and more robust connectors.</li>
+<li>Improve connector placement and accessibility.</li>
+<li>Evaluate an independent hardware stop circuit.</li>
+<li>Record additional quantitative electrical measurements.</li>
+<li>Improve PCB maintainability and durability.</li>
+</ul>
+<p>These improvements provide the basis for
+the proposed Hardware Version 2.0 design.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The User Controls &amp; Safety subsystem
+successfully passed functional verification
+and demonstrated the transmission and
+reception of team communication signals.</p>
+<p>The PCB and application firmware provide
+a functional platform for user interaction,
+safety monitoring, and coordinated
+robotic operation.</p>
 <h2 id="related-documentation">Related Documentation</h2>
 <ul>
 <li><a href="../01-Block-Diagram/">Individual Block Diagram</a></li>
