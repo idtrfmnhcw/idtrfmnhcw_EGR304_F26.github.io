@@ -65,7 +65,4 @@ copyright: "Copyright &copy; 2026 Dunyue Yang — Team 107"
 
 extra:
   generator: false
-  social:
-    - icon: fontawesome/regular/file-code
-      link: /2025_fall
-      name: 2023 Site    
+    
