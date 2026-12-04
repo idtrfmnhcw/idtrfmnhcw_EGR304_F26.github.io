@@ -33,7 +33,7 @@ The existing microcontroller, user controls,
 status indicators, team interfaces, and test
 points are retained.
 
-- [Download Hardware V2.0 KiCad Project](EGR304_Hardware_V2_Full.zip)
+- [Download Hardware V2.0 KiCad Project](EGR304_Hardware_V2_Full(2).zip)
 
 ## 3. H-Bridge Buzzer Driver
 
@@ -264,4 +264,4 @@ been manufactured or physically verified.
 - [Original Schematic](../04-Schematic/schematic.md)
 - [Original PCB Design](../07-PCB-Design/index.md)
 - [Microcontroller Code](../08%20Microcontroller%20Code/index.md)
-
+- [Download Hardware V2.0 Schematic PDF](Schematic_V2.pdf)
