@@ -572,6 +572,42 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#functional-blocks-and-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functional Blocks and Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      Design Rationale
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-design-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Design Updates
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resources
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1012,6 +1048,42 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#functional-blocks-and-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functional Blocks and Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      Design Rationale
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-design-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Design Updates
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resources
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1063,6 +1135,102 @@ tags:
 <p>The primary inter-system signals include SAFE_OK, RUN_REQ, GRIP_CMD, OBJ_HELD, ARM_IN_POS, SPEED_SET, GRIP_FORCE, and GND.</p>
 <h2 id="block-diagram">Block Diagram</h2>
 <p>![User Controls and Safety Individual Block Diagram]<img width="805" height="681" alt="螢幕擷取畫面 2026-10-30 124431" src="https://github.com/user-attachments/assets/8ec44210-9675-47fb-a873-7b4eb69a36e5" /></p>
+<h2 id="functional-blocks-and-product-requirements">Functional Blocks and Product Requirements</h2>
+<p>The User Controls &amp; Safety subsystem is organized
+into functional blocks to support safe operation,
+user interaction, and coordinated robotic motion.</p>
+<table>
+<thead>
+<tr>
+<th>Functional Block</th>
+<th>Implementation</th>
+<th>Contribution to Product Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Emergency Stop</td>
+<td>SW1, RB0</td>
+<td>Detects emergency-stop requests and supports motion inhibition.</td>
+</tr>
+<tr>
+<td>Start/Pause</td>
+<td>SW2, RB1</td>
+<td>Allows the operator to start or pause system operation.</td>
+</tr>
+<tr>
+<td>Speed Adjustment</td>
+<td>RV1, RA0, ADC</td>
+<td>Provides adjustable operating speed.</td>
+</tr>
+<tr>
+<td>Speed Command</td>
+<td>RA2, DAC1</td>
+<td>Communicates the requested speed to the motion subsystem.</td>
+</tr>
+<tr>
+<td>Grip Force Feedback</td>
+<td>RA1, ADC</td>
+<td>Monitors grip-force information from the gripper subsystem.</td>
+</tr>
+<tr>
+<td>Status Indicators</td>
+<td>RB2, RB3, RF2</td>
+<td>Provides visual operating and diagnostic feedback.</td>
+</tr>
+<tr>
+<td>Audible Warning</td>
+<td>RC4, PWM1, ULN2003A</td>
+<td>Provides an audible warning during abnormal operating conditions.</td>
+</tr>
+<tr>
+<td>Team Interface</td>
+<td>J2, RD0-RD4, RA1, RA2</td>
+<td>Coordinates control commands and feedback between subsystems.</td>
+</tr>
+<tr>
+<td>Power Regulation</td>
+<td>J1, F1, L7805CV</td>
+<td>Provides regulated external power for the buzzer circuit.</td>
+</tr>
+<tr>
+<td>UART Debugging</td>
+<td>RF0, RF1</td>
+<td>Supports firmware monitoring and troubleshooting.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-rationale">Design Rationale</h2>
+<p>The subsystem separates user inputs, safety monitoring,
+analog control, status feedback, and power regulation
+into individual functional blocks.</p>
+<p>The PIC18F57Q43 processes user commands and communicates
+with the other subsystems through a dedicated eight-pin
+interface.</p>
+<p>This modular architecture simplifies hardware testing,
+firmware development, troubleshooting, and system
+integration.</p>
+<p>The emergency-stop function is implemented through
+firmware-based monitoring and does not constitute an
+independent safety-rated hardware shutdown circuit.</p>
+<h2 id="final-design-updates">Final Design Updates</h2>
+<p>The final design incorporates the following updates:</p>
+<ul>
+<li>ULN2003A buzzer driver replacing the original
+  2N3904 transistor driver.</li>
+<li>PWM buzzer control through RC4.</li>
+<li>ADC and DAC interfaces for analog control and feedback.</li>
+<li>Dedicated digital and analog team communication signals.</li>
+<li>UART monitoring for subsystem verification.</li>
+<li>
+<p>Additional debugging and measurement features.</p>
+</li>
+<li></li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="Individual_Block_Diagram_Source.zip">Download Individual Block Diagram Source Files</a></li>
+</ul>
 
 
 
