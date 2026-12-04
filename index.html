@@ -27,7 +27,7 @@
 
     
       
-        <title>Welcome - EGR 304 Dunyue Yang Data Sheet</title>
+        <title>EGR 304 Dunyue Yang Data Sheet</title>
       
     
     
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Welcome
+              Home
             
           </span>
         </div>
@@ -198,7 +198,7 @@
   
     
   
-  Welcome
+  Home
 
       </a>
     </li>
@@ -453,7 +453,7 @@
           
   
   <span class="md-ellipsis">
-    Welcome
+    Home
   </span>
   
 
@@ -464,7 +464,7 @@
         
   
   <span class="md-ellipsis">
-    Welcome
+    Home
   </span>
   
 
@@ -505,6 +505,15 @@
   <a href="#my-contribution" class="md-nav__link">
     <span class="md-ellipsis">
       My Contribution
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-design-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Design Summary
     </span>
   </a>
   
@@ -997,6 +1006,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#final-design-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Design Summary
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1020,26 +1038,36 @@
   
 
 
-  <h1>Welcome</h1>
+  <h1>Home</h1>
 
+<hr />
+<p>title: Welcome
+tags:
+  - EGR304
+  - Final Report
+  - User Controls and Safety</p>
+<hr />
 <p><center>
-<font size= "6">Dunyue Yang Datasheet</font><br>
-as part of<br>
-<font size= "8"> Project Name</font><br>
-for<br>
-<font size= "5"> Team 107</font><br></p>
-<p><strong>Submission: 09, 02, 2026</strong>
+<font size="6">Dunyue Yang — Individual Datasheet</font><br>
+<font size="8">Simple Educational Robotic Arm</font><br>
+<font size="5">Team 107</font><br></p>
+<p><strong>EGR 304 — Embedded Systems Design</strong></p>
+<p><strong>Final Report — Fall 2026</strong></p>
+<p>Arizona State University
 </center></p>
 <h2 id="introduction">Introduction</h2>
-<p>This individual datasheet documents the design and
-development of the User Controls &amp; Safety subsystem
-for Team 107's Simple Educational Robotic Arm.</p>
-<p>The purpose of this subsystem is to provide user
-controls, monitor emergency-stop requests, and
-display operating status.</p>
+<p>This individual datasheet documents the final design,
+development, implementation, and verification of the
+User Controls &amp; Safety subsystem for Team 107's
+Simple Educational Robotic Arm.</p>
+<p>The subsystem provides user control, emergency-stop
+monitoring, adjustable speed commands, operating
+status indicators, and communication with the
+other robotic subsystems.</p>
 <h2 id="project-summary">Project Summary</h2>
-<p>Team 107 is developing a low-cost educational robotic
-arm capable of performing automated pick-and-place tasks.</p>
+<p>The Simple Educational Robotic Arm is a low-cost
+educational system designed to perform automated
+pick-and-place tasks.</p>
 <p>The system consists of three subsystems:</p>
 <ol>
 <li>Arm Motion Control</li>
@@ -1048,37 +1076,71 @@ arm capable of performing automated pick-and-place tasks.</p>
 </ol>
 <p>Each subsystem uses a PIC18F57Q43 Curiosity Nano
 microcontroller.</p>
-<p>For additional project information, please visit
-the <a href="https://egr304-2026-f-107.github.io/">Team 107 Project Report</a>.</p>
+<p>For additional project information, please visit the
+<a href="https://egr304-2026-f-107.github.io/">Team 107 Project Report</a>.</p>
 <h2 id="my-contribution">My Contribution</h2>
-<p>I am responsible for designing the User Controls
-&amp; Safety subsystem.</p>
-<p>The design includes:</p>
+<p>I am responsible for the hardware and firmware
+development of the User Controls &amp; Safety subsystem.</p>
+<p>The major subsystem functions include:</p>
 <ul>
-<li>Emergency Stop Monitoring</li>
-<li>Start/Pause Control</li>
-<li>Speed Control Potentiometer</li>
-<li>Green and Red Status LEDs</li>
-<li>ULN2003A Buzzer Driver</li>
-<li>5V Power Regulation</li>
-<li>Team Communication Interface</li>
+<li>Emergency-stop monitoring</li>
+<li>Start/Pause control</li>
+<li>ADC-based speed adjustment</li>
+<li>DAC speed command generation</li>
+<li>Grip-force feedback monitoring</li>
+<li>Green, red, and debug LED indicators</li>
+<li>ULN2003A buzzer driver with PWM control</li>
+<li>External 5 V power regulation</li>
+<li>Team communication interface</li>
+<li>UART debugging and system monitoring</li>
 </ul>
-<p>The subsystem schematic was developed using KiCad
-and has passed the Electrical Rules Check (ERC).</p>
-<p>This datasheet includes the block diagram,
-component selection, bill of materials,
-schematic design, power budget, and
-microcontroller configuration.</p>
-<p>For all the sections</p>
+<h2 id="final-design-summary">Final Design Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Design Item</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+</tr>
+<tr>
+<td>Schematic</td>
+<td>Revision C</td>
+</tr>
+<tr>
+<td>PCB Design</td>
+<td>Revision A.1</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Revision B</td>
+</tr>
+<tr>
+<td>ECAD Software</td>
+<td>KiCad 10.0</td>
+</tr>
+<tr>
+<td>Firmware Development</td>
+<td>MPLAB X, XC8, MCC Melody</td>
+</tr>
+</tbody>
+</table>
+<p>The subsystem progressed from initial concept development
+to schematic design, PCB manufacturing, physical assembly,
+firmware development, and subsystem verification.</p>
+<p>This datasheet presents the design decisions, hardware
+implementation, verification results, and recommendations
+for future hardware improvements.</p>
 
 
 
 
 
 
-
-  
-  
 
 
 
