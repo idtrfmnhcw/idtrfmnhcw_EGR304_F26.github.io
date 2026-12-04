@@ -82,6 +82,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#title-hardware-v20" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -981,6 +986,161 @@
   
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#title-hardware-v20" class="md-nav__link">
+    <span class="md-ellipsis">
+      title: Hardware V2.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-controls-safety-hardware-version-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      User Controls &amp; Safety — Hardware Version 2.0
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="User Controls & Safety — Hardware Version 2.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Overview
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-proposed-hardware-v20-schematic" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Proposed Hardware V2.0 Schematic
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-h-bridge-buzzer-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. H-Bridge Buzzer Driver
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. H-Bridge Buzzer Driver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#original-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      Original Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revised-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      Revised Design
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-connector-reliability-improvement" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Connector Reliability Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-power-regulation-improvement" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Power Regulation Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-updated-component-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Updated Component Selection
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-required-firmware-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Required Firmware Changes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-hardware-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Hardware Comparison
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-additional-future-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Additional Future Improvements
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Conclusion
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resources
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1002,9 +1162,349 @@
   
 
 
-  <h1>Index</h1>
-
-
+<hr />
+<h2 id="title-hardware-v20">title: Hardware V2.0</h2>
+<h1 id="user-controls-safety-hardware-version-20">User Controls &amp; Safety — Hardware Version 2.0</h1>
+<h2 id="1-overview">1. Overview</h2>
+<p>Hardware Version 2.0 improves the original
+User Controls &amp; Safety subsystem based on
+PCB Revision A.1 and the results obtained
+during physical hardware verification.</p>
+<p>The original subsystem successfully demonstrated
+user control, emergency-stop monitoring,
+speed adjustment, status indication, and
+bidirectional team communication.</p>
+<p>The proposed design focuses on improving
+buzzer performance, connector reliability,
+power regulation, and hardware durability.</p>
+<h2 id="2-proposed-hardware-v20-schematic">2. Proposed Hardware V2.0 Schematic</h2>
+<p><img alt="Hardware Version 2.0 Schematic" src="Schematic_V2.png" /></p>
+<p><em>Figure 1. Complete proposed Hardware Version 2.0
+schematic with the revised H-bridge buzzer driver
+and power regulation circuit.</em></p>
+<p>The existing microcontroller, user controls,
+status indicators, team interfaces, and test
+points are retained.</p>
+<ul>
+<li><a href="EGR304_Hardware_V2_Full.zip">Download Hardware V2.0 KiCad Project</a></li>
+</ul>
+<h2 id="3-h-bridge-buzzer-driver">3. H-Bridge Buzzer Driver</h2>
+<h3 id="original-design">Original Design</h3>
+<p>The original circuit used a ULN2003A
+Darlington driver to provide single-ended
+switching for the CPT-1407-5TH passive
+piezoelectric buzzer.</p>
+<p>The buzzer successfully operated during
+hardware verification.</p>
+<p>However, accidental physical damage to
+the JP1 connector affected the reliability
+of the buzzer control signal.</p>
+<h3 id="revised-design">Revised Design</h3>
+<p>Hardware Version 2.0 replaces the ULN2003A
+with a DRV8838 integrated H-bridge driver.</p>
+<p>The H-bridge provides differential voltage
+across the two buzzer terminals.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Driver</td>
+<td>DRV8838</td>
+</tr>
+<tr>
+<td>Buzzer</td>
+<td>CPT-1407-5TH</td>
+</tr>
+<tr>
+<td>Bridge Supply</td>
+<td>5 V_EXT</td>
+</tr>
+<tr>
+<td>Logic Supply</td>
+<td>Nano VTG</td>
+</tr>
+<tr>
+<td>PWM Frequency</td>
+<td>4 kHz</td>
+</tr>
+<tr>
+<td>PWM Duty Cycle</td>
+<td>Approximately 50%</td>
+</tr>
+<tr>
+<td>Phase Control</td>
+<td>RC4</td>
+</tr>
+<tr>
+<td>Enable Control</td>
+<td>RC5</td>
+</tr>
+<tr>
+<td>Ideal Differential Voltage</td>
+<td>10 Vpp</td>
+</tr>
+</tbody>
+</table>
+<p>RC4 generates the PWM phase signal,
+while RC5 controls the H-bridge enable input.</p>
+<p>The two buzzer terminals are connected
+to the H-bridge outputs rather than
+directly to ground.</p>
+<p>The ideal differential output voltage is:</p>
+<div class="arithmatex">\[
+V_{BZ}=V_{OUT1}-V_{OUT2}
+\]</div>
+<div class="arithmatex">\[
+V_{PP}=5-(-5)=10\text{ V}
+\]</div>
+<p>The revised circuit provides twice the
+ideal peak-to-peak voltage of the original
+single-ended design.</p>
+<p>Actual buzzer voltage, current, transient
+behavior, and sound output require
+hardware verification.</p>
+<h2 id="4-connector-reliability-improvement">4. Connector Reliability Improvement</h2>
+<p>The original JP1 connector was damaged
+by accidental physical impact during
+hardware development.</p>
+<p>The revised design replaces the removable
+jumper header with a normally bridged
+solder jumper.</p>
+<p>JP1 is located in the H-bridge enable path
+between RC5 and the DRV8838 enable input.</p>
+<p>A 10 kOhm pull-down resistor maintains
+the enable input LOW when the jumper
+connection is open.</p>
+<p>This prevents unintended bridge activation
+when the enable connection is disconnected.</p>
+<p>The revised design reduces connector
+height and eliminates the removable
+jumper shunt.</p>
+<h2 id="5-power-regulation-improvement">5. Power Regulation Improvement</h2>
+<p>The original L7805CV voltage regulator
+is retained in Hardware Version 2.0.</p>
+<p>A dedicated 820-ohm preload resistor
+is added between +5V_EXT and GND.</p>
+<p>This resistor provides an additional
+continuous load to support voltage regulation
+when the buzzer is inactive.</p>
+<p>The estimated preload current is:</p>
+<div class="arithmatex">\[
+I_R=\frac{5}{820}=6.10\text{ mA}
+\]</div>
+<p>The resistor power dissipation is:</p>
+<div class="arithmatex">\[
+P_R=\frac{5^2}{820}=30.49\text{ mW}
+\]</div>
+<p>A 1/4 W resistor provides adequate
+power-rating margin under the nominal
+operating conditions.</p>
+<p>Additional decoupling and bulk capacitors
+are included near the H-bridge driver
+to support supply voltage stability.</p>
+<p>The existing power rail connections
+are retained. Power sequencing and
+possible GPIO back-powering must be
+evaluated during future hardware testing.</p>
+<h2 id="6-updated-component-selection">6. Updated Component Selection</h2>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U3</td>
+<td>DRV8838</td>
+<td>Integrated H-bridge driver</td>
+</tr>
+<tr>
+<td>JP1</td>
+<td>Bridged solder jumper</td>
+<td>Enable signal connection</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>820 Ohm</td>
+<td>Regulator preload</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>100 Ohm</td>
+<td>Buzzer series current limiting</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>10 kOhm</td>
+<td>Enable pull-down</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>100 kOhm</td>
+<td>Phase pull-down</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>100 nF</td>
+<td>Logic supply decoupling</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>100 nF</td>
+<td>Bridge supply decoupling</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>10 uF</td>
+<td>Local bulk capacitance</td>
+</tr>
+</tbody>
+</table>
+<p>The original ULN2003A-specific resistors
+R6, R7, and R10 are removed.</p>
+<h2 id="7-required-firmware-changes">7. Required Firmware Changes</h2>
+<p>Hardware Version 2.0 requires an additional
+GPIO output for H-bridge enable control.</p>
+<table>
+<thead>
+<tr>
+<th>PIC Pin</th>
+<th>Signal</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RC4</td>
+<td>BUZZER_PHASE</td>
+<td>4 kHz PWM phase control</td>
+</tr>
+<tr>
+<td>RC5</td>
+<td>BUZZER_GATE_CMD</td>
+<td>H-bridge enable control</td>
+</tr>
+</tbody>
+</table>
+<p>RC5 must be initialized LOW to prevent
+unintended buzzer activation during startup.</p>
+<p>During warning conditions, the firmware
+must establish the PWM phase signal
+before enabling the H-bridge.</p>
+<p>When the warning condition ends, the
+H-bridge must be disabled before the
+PWM signal is stopped.</p>
+<p>The existing team communication signals
+and microcontroller interface assignments
+are retained.</p>
+<p>These firmware changes are proposed for
+Hardware Version 2.0 and are not included
+in the original Revision B firmware.</p>
+<h2 id="8-hardware-comparison">8. Hardware Comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Design Item</th>
+<th>Version 1.0</th>
+<th>Version 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buzzer Driver</td>
+<td>ULN2003A</td>
+<td>DRV8838</td>
+</tr>
+<tr>
+<td>Driving Method</td>
+<td>Single-ended</td>
+<td>Differential H-bridge</td>
+</tr>
+<tr>
+<td>Ideal Buzzer Voltage</td>
+<td>5 Vpp</td>
+<td>10 Vpp</td>
+</tr>
+<tr>
+<td>Buzzer Control</td>
+<td>RC4</td>
+<td>RC4 and RC5</td>
+</tr>
+<tr>
+<td>JP1</td>
+<td>Removable header</td>
+<td>Bridged solder jumper</td>
+</tr>
+<tr>
+<td>Regulator Preload</td>
+<td>Not included</td>
+<td>820 Ohm</td>
+</tr>
+<tr>
+<td>Driver Decoupling</td>
+<td>Original circuit</td>
+<td>Additional local capacitors</td>
+</tr>
+<tr>
+<td>Team Interface</td>
+<td>J2</td>
+<td>Retained</td>
+</tr>
+<tr>
+<td>Test Points</td>
+<td>TP1-TP8</td>
+<td>Retained</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-additional-future-improvements">9. Additional Future Improvements</h2>
+<p>Future hardware revisions should also evaluate:</p>
+<ul>
+<li>Protective PCB enclosure.</li>
+<li>Improved connector placement.</li>
+<li>Cable strain relief.</li>
+<li>Independent hardware emergency-stop control.</li>
+<li>Electrical interface compatibility.</li>
+<li>Power sequencing and voltage verification.</li>
+</ul>
+<p>The independent hardware shutdown mechanism
+requires additional coordination with
+the motor-control subsystems.</p>
+<h2 id="10-conclusion">10. Conclusion</h2>
+<p>Hardware Version 2.0 builds upon the
+successful functional verification of
+the original User Controls &amp; Safety subsystem.</p>
+<p>The revised H-bridge driver provides
+differential buzzer operation, while
+the solder jumper improves mechanical
+reliability.</p>
+<p>The additional preload resistor and
+decoupling capacitors are intended to
+improve power regulation and stability.</p>
+<p>The existing user-control functions,
+team interfaces, and test points are
+retained.</p>
+<p>Hardware Version 2.0 is a proposed
+schematic-level design and has not yet
+been manufactured or physically verified.</p>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="EGR304_Hardware_V2_Full.zip">Hardware V2.0 KiCad Project</a></li>
+<li><a href="https://www.ti.com/lit/ds/symlink/drv8838.pdf">DRV8838 Datasheet</a></li>
+<li><a href="https://www.sameskydevices.com/product/resource/cpt-1407-5th.pdf">CPT-1407-5TH Datasheet</a></li>
+<li><a href="https://www.st.com/resource/en/datasheet/l78.pdf">L7805CV Datasheet</a></li>
+<li><a href="../04-Schematic/schematic/">Original Schematic</a></li>
+<li><a href="../07-PCB-Design/">Original PCB Design</a></li>
+<li><a href="../08%20Microcontroller%20Code/">Microcontroller Code</a></li>
+</ul>
 
 
 
