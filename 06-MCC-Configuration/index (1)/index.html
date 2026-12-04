@@ -813,6 +813,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Pin Assignment and GPIO Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gpio-initialization-and-input-polarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      GPIO Initialization and Input Polarity
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -861,9 +876,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-next-steps" class="md-nav__link">
+  <a href="#8-final-configuration-and-verification-summary" class="md-nav__link">
     <span class="md-ellipsis">
-      8. Next Steps
+      8. Final Configuration and Verification Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resources
     </span>
   </a>
   
@@ -1088,6 +1112,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Pin Assignment and GPIO Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gpio-initialization-and-input-polarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      GPIO Initialization and Input Polarity
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1136,9 +1175,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-next-steps" class="md-nav__link">
+  <a href="#8-final-configuration-and-verification-summary" class="md-nav__link">
     <span class="md-ellipsis">
-      8. Next Steps
+      8. Final Configuration and Verification Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resources
     </span>
   </a>
   
@@ -1169,8 +1217,25 @@
 
 <h1 id="mcc-configuration">MCC Configuration</h1>
 <h2 id="overview">Overview</h2>
-<p>This page documents the proposed MPLAB Code Configurator (MCC) settings for the <strong>User Controls &amp; Safety</strong> subsystem. The subsystem uses a Microchip <strong>PIC18F57Q43 Curiosity Nano</strong> to read user inputs, generate status and warning outputs, and exchange control signals with other parts of Team 107's robotic arm.</p>
-<p>The configuration covers the system clock, GPIO pin assignments, analog-to-digital conversion (ADC), digital-to-analog conversion (DAC), UART communication, and PWM buzzer control. These settings are based on the current schematic and the MCC screenshots below. Hardware operation and team-wide communication have not yet been fully verified.</p>
+<p>This page documents the final MPLAB Code Configurator
+(MCC) settings for the User Controls &amp; Safety subsystem.</p>
+<p>The subsystem uses a Microchip PIC18F57Q43 Curiosity
+Nano programmed using MPLAB X, XC8, and MCC Melody.</p>
+<p>The configured peripherals include:</p>
+<ul>
+<li>System Clock</li>
+<li>Digital GPIO</li>
+<li>Analog-to-Digital Converter (ADCC)</li>
+<li>Digital-to-Analog Converter (DAC1)</li>
+<li>UART1 Communication</li>
+<li>16-bit PWM1</li>
+</ul>
+<p>These configurations support user input processing,
+emergency-stop monitoring, speed adjustment,
+status indicators, audible warnings, and
+team communication.</p>
+<p>The configuration is consistent with the revised
+schematic and Revision B application firmware.</p>
 <h2 id="1-system-clock-configuration">1. System Clock Configuration</h2>
 <p>The system clock is configured to use <strong>HFINTOSC at 64 MHz with a clock divider of 1</strong>, giving a system clock frequency of <strong>64 MHz</strong>. This clock provides the timing source for the enabled microcontroller peripherals.</p>
 <p><img alt="MCC system clock configuration" src="../MCC_01_Clock.png" /></p>
@@ -1299,16 +1364,165 @@
 </table>
 <p><em>Figure 2. Pin Manager assignments for UART, ADC, DAC, PWM, and selected digital inputs.</em></p>
 <p><img alt="MCC pin assignments, digital inputs and outputs" src="../MCC_02_Pin_Assignment2.png" /></p>
+<h3 id="gpio-initialization-and-input-polarity">GPIO Initialization and Input Polarity</h3>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Active State</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E_STOP</td>
+<td>HIGH</td>
+<td>Emergency-stop request</td>
+</tr>
+<tr>
+<td>START_PAUSE</td>
+<td>LOW</td>
+<td>Start/Pause button pressed</td>
+</tr>
+<tr>
+<td>DEBUG_SW</td>
+<td>LOW</td>
+<td>Debug switch activated</td>
+</tr>
+<tr>
+<td>SAFE_OK</td>
+<td>HIGH</td>
+<td>Safety conditions satisfied</td>
+</tr>
+<tr>
+<td>RUN_REQ</td>
+<td>HIGH</td>
+<td>System operation requested</td>
+</tr>
+</tbody>
+</table>
+<p>SAFE_OK and RUN_REQ are initialized to LOW
+during firmware initialization.</p>
+<p>The application firmware implements button
+debouncing, emergency-stop monitoring,
+and restart prevention.</p>
 <p><em>Figure 3. Additional GPIO input and output assignments for controls, status signals, and debugging.</em></p>
 <h2 id="3-adc-configuration">3. ADC Configuration</h2>
-<p>The <strong>ADCC</strong> peripheral is enabled with right-aligned results. The screenshot shows <strong>ANA0 (RA0)</strong> as the selected positive input channel, using <strong>VDD</strong> as the positive voltage reference and <strong>VSS</strong> as the negative reference.</p>
-<p>RA0 measures the speed-control potentiometer voltage. <strong>RA1</strong> is also assigned as an analog input for <code>GRIP_FORCE</code>; firmware must select the appropriate ADC channel when that signal is sampled. The ADC readings will require verification with the actual connected circuits.</p>
+<p>The ADCC peripheral operates in basic mode
+with software-triggered conversions and
+right-aligned results.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resolution</td>
+<td>12-bit</td>
+</tr>
+<tr>
+<td>ADC Range</td>
+<td>0-4095</td>
+</tr>
+<tr>
+<td>Positive Reference</td>
+<td>VDD</td>
+</tr>
+<tr>
+<td>Negative Reference</td>
+<td>VSS</td>
+</tr>
+<tr>
+<td>ANA0 (RA0)</td>
+<td>POT_ADC</td>
+</tr>
+<tr>
+<td>ANA1 (RA1)</td>
+<td>GRIP_FORCE</td>
+</tr>
+</tbody>
+</table>
+<p>The application firmware selects the appropriate
+ADC channel to read the speed potentiometer
+and grip-force feedback voltage.</p>
+<p>The estimated input voltage is calculated as:</p>
+<div class="arithmatex">\[
+V_{ADC}\approx\frac{ADC}{4095}V_{REF}
+\]</div>
+<p>The firmware also implements an ADC conversion
+timeout to prevent indefinite waiting during
+a conversion fault.</p>
+<p>ADC readings are displayed through UART
+for subsystem monitoring and verification.</p>
 <p><img alt="MCC ADCC configuration" src="../MCC_03_ADC.png" /></p>
-<p><em>Figure 4. ADCC enable, input channel, alignment, and reference settings.</em></p>
+<p><em>Figure 4. ADCC configuration and voltage references.</em></p>
 <h2 id="4-dac-configuration">4. DAC Configuration</h2>
-<p><strong>DAC1</strong> is enabled, with its first output routed to <strong>RA2 (SPEED_SET)</strong>. The DAC uses <strong>VDD</strong> and <strong>VSS</strong> as its reference rails. The intended software will adjust the DAC output to communicate the requested speed to the connected subsystem.</p>
+<p>DAC1 generates the analog speed command
+through RA2 (SPEED_SET).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peripheral</td>
+<td>DAC1</td>
+</tr>
+<tr>
+<td>Output Pin</td>
+<td>RA2</td>
+</tr>
+<tr>
+<td>Resolution</td>
+<td>8-bit</td>
+</tr>
+<tr>
+<td>Positive Reference</td>
+<td>VDD</td>
+</tr>
+<tr>
+<td>Negative Reference</td>
+<td>VSS</td>
+</tr>
+<tr>
+<td>Nominal Reference Voltage</td>
+<td>5 V</td>
+</tr>
+<tr>
+<td>Software DAC Limit</td>
+<td>163</td>
+</tr>
+<tr>
+<td>Maximum Calculated Output</td>
+<td>3.184 V</td>
+</tr>
+</tbody>
+</table>
+<p>The application firmware scales the 12-bit
+potentiometer ADC reading to the limited
+DAC output range.</p>
+<div class="arithmatex">\[
+DAC_{code}\approx\frac{ADC}{4095}\times163
+\]</div>
+<p>The corresponding output voltage is:</p>
+<div class="arithmatex">\[
+V_{DAC}=\frac{DAC_{code}}{256}V_{REF}
+\]</div>
+<p>The software speed-command limit is set
+to a nominal 3.2 V to provide margin below
+the team's 3.3 V speed-command limit.</p>
+<p>The DAC output is set to zero during
+emergency-stop and non-running conditions.</p>
+<p>Actual DAC voltage must be verified under
+the connected subsystem load.</p>
 <p><img alt="MCC DAC1 configuration" src="../MCC_03_DAC.png" /></p>
-<p><em>Figure 5. DAC1 output and voltage-reference configuration.</em></p>
+<p><em>Figure 5. DAC1 output and voltage references.</em></p>
 <h2 id="5-uart-communication-configuration">5. UART Communication Configuration</h2>
 <p>UART1 is configured for 9600 baud, 8 data bits,
 no parity, and one stop bit (8N1).</p>
@@ -1320,28 +1534,137 @@ ADC measurements, DAC commands, and team interface signals.</p>
 on the physical Curiosity Nano.</p>
 <p>UART is used for debugging only. Team communication
 uses the separate eight-pin parallel interface.</p>
-<p><img alt="Final UART Configuration" src="../MCC_UART_Final.png" /></p>
+<p><img alt="Final UART Configuration" src="../MCC_UART_Final.png" />
+<em>Figure 6. Final UART1 configuration for USB CDC monitoring.</em></p>
 <h2 id="6-pwm-buzzer-control">6. PWM Buzzer Control</h2>
-<p>The <strong>16-bit PWM1</strong> peripheral is enabled and assigned to <strong>RC4 (BUZZER_ENABLE)</strong>, which controls the ULN2003A buzzer driver. The screenshots show the PWM clock sourced from <strong>FOSC (64 MHz)</strong>, with <strong>left-aligned mode</strong> and a requested output frequency of <strong>4 kHz</strong>.</p>
-<p>The displayed initial duty cycle is <strong>0%</strong>, so firmware must set an appropriate duty cycle when an audible warning is required. Actual buzzer output will be verified during hardware testing.</p>
+<p>The 16-bit PWM1 peripheral generates the
+control signal for the ULN2003A buzzer driver
+through RC4 (BUZZER_ENABLE).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peripheral</td>
+<td>16-bit PWM1</td>
+</tr>
+<tr>
+<td>Output Pin</td>
+<td>RC4</td>
+</tr>
+<tr>
+<td>Clock Source</td>
+<td>FOSC (64 MHz)</td>
+</tr>
+<tr>
+<td>Alignment</td>
+<td>Left-aligned</td>
+</tr>
+<tr>
+<td>PWM Frequency</td>
+<td>4 kHz</td>
+</tr>
+<tr>
+<td>PWM Period</td>
+<td>250 us</td>
+</tr>
+<tr>
+<td>Initial Duty Cycle</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Warning Duty Cycle</td>
+<td>Approximately 50%</td>
+</tr>
+</tbody>
+</table>
+<p>The application firmware enables the PWM output
+during warning conditions and disables it
+during normal operation.</p>
+<p>The buzzer circuit was successfully operated
+during hardware verification.</p>
+<p>Subsequent physical damage to the JP1 connector
+affected the reliability of the control signal
+connection between the microcontroller and
+the ULN2003A driver.</p>
 <p><img alt="MCC 16-bit PWM clock configuration" src="../MCC_05_PWM1.png" /></p>
-<p><em>Figure 7. PWM1 enable, clock source, and prescaler settings.</em></p>
+<p><em>Figure 7. PWM1 clock configuration.</em></p>
 <p><img alt="MCC 16-bit PWM frequency and duty cycle" src="../MCC_05_PWM2.png" /></p>
-<p><em>Figure 8. PWM1 frequency, alignment, and initial duty-cycle settings.</em></p>
+<p><em>Figure 8. PWM1 frequency and initial duty cycle.</em></p>
 <h2 id="7-build-verification">7. Build Verification</h2>
 <p>The MPLAB X output shows <strong>BUILD SUCCESSFUL</strong>, indicating that the project compiled with the selected configuration. A successful build does <strong>not</strong> establish that the external circuitry, safety response, or inter-board signals have been tested successfully.</p>
 <p><img alt="MPLAB X successful build output" src="../MCC_06_Build_Success.png" /></p>
-<p><em>Figure 9. Successful MPLAB X project build.</em></p>
-<h2 id="8-next-steps">8. Next Steps</h2>
-<p>Before system-level verification, the following work remains:</p>
-<ol>
-<li>Confirm that the generated MCC pin assignments match the final KiCad Rev C schematic.</li>
-<li>Test the E-Stop, Start/Pause button, LEDs, and debugging signals with the physical hardware.</li>
-<li>Verify ADC measurements on RA0 and RA1, including any software-controlled channel switching.</li>
-<li>Verify the RA2 DAC speed-command voltage and the RC4 PWM buzzer output.</li>
-<li>Test UART communication and the team's final 8-pin interface definitions.</li>
-</ol>
-<p><strong>Status:</strong> MCC configuration and build verified by screenshots; physical operation and team integration remain to be tested.</p>
+<p><em>Figure 9. Successful MPLAB X project build.</em>
+The Revision B application firmware was also
+executed on the physical Curiosity Nano,
+with subsystem status information monitored
+through PuTTY.</p>
+<h2 id="8-final-configuration-and-verification-summary">8. Final Configuration and Verification Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Configuration / Verification Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System Clock</td>
+<td>Configured at 64 MHz</td>
+</tr>
+<tr>
+<td>GPIO</td>
+<td>Configured for user controls and team interface</td>
+</tr>
+<tr>
+<td>ADCC</td>
+<td>Configured for RA0 and RA1</td>
+</tr>
+<tr>
+<td>DAC1</td>
+<td>Software-limited speed command through RA2</td>
+</tr>
+<tr>
+<td>UART1</td>
+<td>Successfully demonstrated through PuTTY</td>
+</tr>
+<tr>
+<td>PWM1</td>
+<td>Buzzer operation previously demonstrated</td>
+</tr>
+<tr>
+<td>MPLAB X Build</td>
+<td>Successful</td>
+</tr>
+<tr>
+<td>JP1 Connector</td>
+<td>Physical damage affects connection reliability</td>
+</tr>
+<tr>
+<td>Team Integration</td>
+<td>Full interface verification not documented</td>
+</tr>
+</tbody>
+</table>
+<p>The MCC configuration supports the application
+firmware and the documented subsystem architecture.</p>
+<p>Firmware execution and UART monitoring have
+been demonstrated on the physical hardware.</p>
+<p>The buzzer also operated successfully before
+physical damage occurred at the JP1 connector.</p>
+<p>Remaining limitations include connector reliability,
+electrical interface measurements, and complete
+system-level verification.</p>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="../../08%20Microcontroller%20Code/">Microcontroller Code</a></li>
+<li><a href="../../04-Schematic/schematic/">Schematic Design</a></li>
+<li><a href="../../07-PCB-Design/">PCB Design</a></li>
+</ul>
 
 
 
