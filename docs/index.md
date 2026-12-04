@@ -1,33 +1,41 @@
+
 ---
 title: Welcome
 tags:
-- tag1
-- tag2
+  - EGR304
+  - Final Report
+  - User Controls and Safety
 ---
-<center>
-<font size= "6">Dunyue Yang Datasheet</font><br>
-as part of<br>
-<font size= "8"> Project Name</font><br>
-for<br>
-<font size= "5"> Team 107</font><br>
 
-**Submission: 09, 02, 2026**
+<center>
+<font size="6">Dunyue Yang — Individual Datasheet</font><br>
+<font size="8">Simple Educational Robotic Arm</font><br>
+<font size="5">Team 107</font><br>
+
+**EGR 304 — Embedded Systems Design**
+
+**Final Report — Fall 2026**
+
+Arizona State University
 </center>
 
 ## Introduction
 
-This individual datasheet documents the design and
-development of the User Controls & Safety subsystem
-for Team 107's Simple Educational Robotic Arm.
+This individual datasheet documents the final design,
+development, implementation, and verification of the
+User Controls & Safety subsystem for Team 107's
+Simple Educational Robotic Arm.
 
-The purpose of this subsystem is to provide user
-controls, monitor emergency-stop requests, and
-display operating status.
+The subsystem provides user control, emergency-stop
+monitoring, adjustable speed commands, operating
+status indicators, and communication with the
+other robotic subsystems.
 
 ## Project Summary
 
-Team 107 is developing a low-cost educational robotic
-arm capable of performing automated pick-and-place tasks.
+The Simple Educational Robotic Arm is a low-cost
+educational system designed to perform automated
+pick-and-place tasks.
 
 The system consists of three subsystems:
 
@@ -38,30 +46,43 @@ The system consists of three subsystems:
 Each subsystem uses a PIC18F57Q43 Curiosity Nano
 microcontroller.
 
-For additional project information, please visit
-the [Team 107 Project Report](https://egr304-2026-f-107.github.io/).
+For additional project information, please visit the
+[Team 107 Project Report](https://egr304-2026-f-107.github.io/).
 
 ## My Contribution
 
-I am responsible for designing the User Controls
-& Safety subsystem.
+I am responsible for the hardware and firmware
+development of the User Controls & Safety subsystem.
 
-The design includes:
+The major subsystem functions include:
 
-- Emergency Stop Monitoring
-- Start/Pause Control
-- Speed Control Potentiometer
-- Green and Red Status LEDs
-- ULN2003A Buzzer Driver
-- 5V Power Regulation
-- Team Communication Interface
+- Emergency-stop monitoring
+- Start/Pause control
+- ADC-based speed adjustment
+- DAC speed command generation
+- Grip-force feedback monitoring
+- Green, red, and debug LED indicators
+- ULN2003A buzzer driver with PWM control
+- External 5 V power regulation
+- Team communication interface
+- UART debugging and system monitoring
 
-The subsystem schematic was developed using KiCad
-and has passed the Electrical Rules Check (ERC).
+## Final Design Summary
 
-This datasheet includes the block diagram,
-component selection, bill of materials,
-schematic design, power budget, and
-microcontroller configuration.
+| Design Item | Version |
+| --- | --- |
+| Microcontroller | PIC18F57Q43 Curiosity Nano |
+| Schematic | Revision C |
+| PCB Design | Revision A.1 |
+| Firmware | Revision B |
+| ECAD Software | KiCad 10.0 |
+| Firmware Development | MPLAB X, XC8, MCC Melody |
 
-For all the sections
+The subsystem progressed from initial concept development
+to schematic design, PCB manufacturing, physical assembly,
+firmware development, and subsystem verification.
+
+This datasheet presents the design decisions, hardware
+implementation, verification results, and recommendations
+for future hardware improvements.
+
