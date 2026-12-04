@@ -1,12 +1,31 @@
+
 ---
 title: Bill of Materials
 ---
 
-# User Controls & Safety — Bill of Materials (Rev C)
+# User Controls & Safety — Bill of Materials
 
-The list follows the **43 non-power symbols in the RevC KiCad schematic** and the selected external 9 V adapter. Historical selections are kept and otherwise unspecified components use **proposed, fully identified DigiKey catalogue choices**. The proposed models are not proof of an actual purchase; check physical dimensions and pinouts before ordering.
+## Final Design Overview
 
-[Download editable BOM Excel](EGR304_BOM_RevC.xlsx) · [View KiCad RevC source](https://github.com/idtrfmnhcw/idtrfmnhcw_EGR304_F26.github.io/blob/main/docs/04-Schematic/EGR304_User_Controls_Project_RevC.zip)
+This bill of materials documents the components
+specified for the User Controls & Safety subsystem,
+based on Schematic Revision C and PCB Revision A.1.
+
+The component list includes the microcontroller,
+power regulation circuit, user controls, status
+indicators, buzzer driver, communication interfaces,
+passive components, and test points.
+
+Manufacturer part numbers and prices represent
+the documented design selections and catalogue
+reference costs. Actual component substitutions
+and procurement costs may differ.
+
+- [Download Editable BOM Excel](EGR304_BOM_RevC.xlsx)
+- [View Schematic Revision C](../04-Schematic/schematic.md)
+- [View PCB Revision A.1](../07-PCB-Design/index.md)
+
+
 
 ## Part 1 — Bill of Materials (Table)
 
@@ -41,10 +60,21 @@ The list follows the **43 non-power symbols in the RevC KiCad schematic** and th
 | Buzzer-enable 2-pin header + shorting shunt | 1 | $0.35 | $0.35 | Sullins | PBC02SAAN + SPC02SYAN | [DigiKey](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PBC02SAAN/859623) | [Jumper shunt](https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPC02SYAN/76375) | JP1 |
 | Twist-reset E-stop, NC contact, panel mount | 1 | $44.85 | $44.85 | E-Switch | E100-R11-H1KR | [DigiKey](https://www.digikey.com/en/products/detail/e-switch/E100-R11-H1KR/24614864) | [Supplier specs](https://www.digikey.com/en/products/detail/e-switch/E100-R11-H1KR/24614864) | SW1 |
 | Momentary SPST-NO tactile pushbutton, THT | 2 | $0.21 | $0.42 | E-Switch | TL1105F160Q | [DigiKey](https://www.digikey.com/en/products/detail/e-switch/TL1105F160Q/5794) | [Supplier specs](https://www.digikey.com/en/products/detail/e-switch/TL1105F160Q/5794) | SW2, SW3 |
-| Through-hole miniature physical test points | 7 | $0.27 | $1.89 | Keystone | 5000 | [DigiKey](https://www.digikey.com/en/products/detail/keystone-electronics/5000/255326) | [Supplier specs](https://www.digikey.com/en/products/detail/keystone-electronics/5000/255326) | TP1, TP2, TP3, TP4, TP5, TP6, TP8 |
+| Through-hole miniature physical test points (optional) | 8 | $0.27 | $2.16 | Keystone | 5000 | [DigiKey](https://www.digikey.com/en/products/detail/keystone-electronics/5000/255326) | [Supplier specs](https://www.digikey.com/en/products/detail/keystone-electronics/5000/255326) | TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8 |
 | External 9 V DC wall adapter (assembly supply) | 1 | $10.53 | $10.53 | Tensility | 16-00134 | [DigiKey](https://www.digikey.com/en/products/detail/tensility-international-corp/16-00134/10324425) | [Supplier listing](https://www.digikey.com/en/products/detail/tensility-international-corp/16-00134/10324425) | External |
 
-**Complete catalogue reference total: $82.02.** The estimate includes the $10.61 replacement value of a lab-supplied Nano and a $44.85 suggested industrial emergency-stop switch. Actual out-of-pocket cost may differ.
+
+**Estimated catalogue reference total: $82.29.**
+
+The estimated cost includes the microcontroller
+development board, selected components, eight
+optional physical test points, and the external
+9 V power adapter.
+
+This value represents the estimated design
+component cost rather than the actual amount
+paid during prototype development.
+
 
 ## Part 2 — Bill of Materials (Image)
 
@@ -52,11 +82,45 @@ The list follows the **43 non-power symbols in the RevC KiCad schematic** and th
 
 *Figure 1. Screenshot of the same RevC BOM.*
 
-## Check before ordering
 
-- Confirm pinouts/footprints of the barrel jack, fuse, headers, and safety switch. The E-stop must use the **NC** contact.
-- RevC lists 1 kΩ resistors at R3/R4/R5/R8, while the earlier power budget used provisional 330 Ω LED resistors; reconcile before assembly.
-- A 910 Ω preload is not in the RevC schematic, so it is not in this BOM.
-- Breadboard, hookup wire, mating connectors, USB cable and shipping are not costed here. Seven optional physical probe loops are included as test-point candidates.
+## Final BOM Review
 
-[Earlier Component Selection](https://github.com/idtrfmnhcw/idtrfmnhcw_EGR304_F26.github.io/blob/main/docs/02-Component-Selection/Component-Selection.md).
+The bill of materials reflects the documented
+component selections for Schematic Revision C
+and PCB Revision A.1.
+
+The following design updates are included:
+
+- ULN2003A driver replacing the original
+  2N3904 buzzer driver.
+- Dedicated external 5 V power regulation.
+- Updated resistor and capacitor selections.
+- Eight test-point locations, including TP7
+  for grip-force feedback.
+- Dedicated team communication connectors
+  and debugging interfaces.
+
+### Assembly Considerations
+
+- The emergency-stop switch requires a
+  normally closed contact.
+- Polarized components require correct
+  installation orientation.
+- Component substitutions must satisfy
+  the electrical and mechanical requirements.
+- The USB and external power circuits
+  share a common ground.
+- Catalogue prices and actual procurement
+  costs may differ.
+
+### Conclusion
+
+The BOM provides the component reference
+information required for subsystem assembly,
+maintenance, troubleshooting, and future
+hardware revisions.
+
+For additional design information, refer to
+the [Component Selection](../02-Component-Selection/Component-Selection.md)
+and [PCB Design](../07-PCB-Design/index.md) sections.
+.
