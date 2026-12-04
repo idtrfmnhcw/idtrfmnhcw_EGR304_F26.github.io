@@ -163,7 +163,11 @@ to a nominal 3.2 V to provide margin below
 the team's 3.3 V speed-command limit.
 
 The DAC output is set to zero during
-emergency-stop and non-running conditions.
+emergency-stop and ADC fault conditions.
+
+During idle and paused states, the speed
+command remains adjustable when safety
+conditions are satisfied.
 
 Actual DAC voltage must be verified under
 the connected subsystem load.
