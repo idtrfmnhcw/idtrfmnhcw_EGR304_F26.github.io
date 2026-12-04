@@ -4,11 +4,32 @@ title: MCC Configuration
 
 # MCC Configuration
 
+
 ## Overview
 
-This page documents the proposed MPLAB Code Configurator (MCC) settings for the **User Controls & Safety** subsystem. The subsystem uses a Microchip **PIC18F57Q43 Curiosity Nano** to read user inputs, generate status and warning outputs, and exchange control signals with other parts of Team 107's robotic arm.
+This page documents the final MPLAB Code Configurator
+(MCC) settings for the User Controls & Safety subsystem.
 
-The configuration covers the system clock, GPIO pin assignments, analog-to-digital conversion (ADC), digital-to-analog conversion (DAC), UART communication, and PWM buzzer control. These settings are based on the current schematic and the MCC screenshots below. Hardware operation and team-wide communication have not yet been fully verified.
+The subsystem uses a Microchip PIC18F57Q43 Curiosity
+Nano programmed using MPLAB X, XC8, and MCC Melody.
+
+The configured peripherals include:
+
+- System Clock
+- Digital GPIO
+- Analog-to-Digital Converter (ADCC)
+- Digital-to-Analog Converter (DAC1)
+- UART1 Communication
+- 16-bit PWM1
+
+These configurations support user input processing,
+emergency-stop monitoring, speed adjustment,
+status indicators, audible warnings, and
+team communication.
+
+The configuration is consistent with the revised
+schematic and Revision B application firmware.
+
 
 ## 1. System Clock Configuration
 
@@ -47,25 +68,110 @@ The MCC Pin Manager assigns digital and analog functions to the pins used by the
 
 ![MCC pin assignments, digital inputs and outputs](MCC_02_Pin_Assignment2.png)
 
+
+### GPIO Initialization and Input Polarity
+
+| Signal | Active State | Function |
+| --- | --- | --- |
+| E_STOP | HIGH | Emergency-stop request |
+| START_PAUSE | LOW | Start/Pause button pressed |
+| DEBUG_SW | LOW | Debug switch activated |
+| SAFE_OK | HIGH | Safety conditions satisfied |
+| RUN_REQ | HIGH | System operation requested |
+
+SAFE_OK and RUN_REQ are initialized to LOW
+during firmware initialization.
+
+The application firmware implements button
+debouncing, emergency-stop monitoring,
+and restart prevention.
+
+
 *Figure 3. Additional GPIO input and output assignments for controls, status signals, and debugging.*
+
 
 ## 3. ADC Configuration
 
-The **ADCC** peripheral is enabled with right-aligned results. The screenshot shows **ANA0 (RA0)** as the selected positive input channel, using **VDD** as the positive voltage reference and **VSS** as the negative reference.
+The ADCC peripheral operates in basic mode
+with software-triggered conversions and
+right-aligned results.
 
-RA0 measures the speed-control potentiometer voltage. **RA1** is also assigned as an analog input for `GRIP_FORCE`; firmware must select the appropriate ADC channel when that signal is sampled. The ADC readings will require verification with the actual connected circuits.
+| Parameter | Configuration |
+| --- | --- |
+| Resolution | 12-bit |
+| ADC Range | 0-4095 |
+| Positive Reference | VDD |
+| Negative Reference | VSS |
+| ANA0 (RA0) | POT_ADC |
+| ANA1 (RA1) | GRIP_FORCE |
+
+The application firmware selects the appropriate
+ADC channel to read the speed potentiometer
+and grip-force feedback voltage.
+
+The estimated input voltage is calculated as:
+
+$$
+V_{ADC}\approx\frac{ADC}{4095}V_{REF}
+$$
+
+The firmware also implements an ADC conversion
+timeout to prevent indefinite waiting during
+a conversion fault.
+
+ADC readings are displayed through UART
+for subsystem monitoring and verification.
 
 ![MCC ADCC configuration](MCC_03_ADC.png)
 
-*Figure 4. ADCC enable, input channel, alignment, and reference settings.*
+*Figure 4. ADCC configuration and voltage references.*
+
+
 
 ## 4. DAC Configuration
 
-**DAC1** is enabled, with its first output routed to **RA2 (SPEED_SET)**. The DAC uses **VDD** and **VSS** as its reference rails. The intended software will adjust the DAC output to communicate the requested speed to the connected subsystem.
+DAC1 generates the analog speed command
+through RA2 (SPEED_SET).
+
+| Parameter | Configuration |
+| --- | --- |
+| Peripheral | DAC1 |
+| Output Pin | RA2 |
+| Resolution | 8-bit |
+| Positive Reference | VDD |
+| Negative Reference | VSS |
+| Nominal Reference Voltage | 5 V |
+| Software DAC Limit | 163 |
+| Maximum Calculated Output | 3.184 V |
+
+The application firmware scales the 12-bit
+potentiometer ADC reading to the limited
+DAC output range.
+
+$$
+DAC_{code}\approx\frac{ADC}{4095}\times163
+$$
+
+The corresponding output voltage is:
+
+$$
+V_{DAC}=\frac{DAC_{code}}{256}V_{REF}
+$$
+
+The software speed-command limit is set
+to a nominal 3.2 V to provide margin below
+the team's 3.3 V speed-command limit.
+
+The DAC output is set to zero during
+emergency-stop and non-running conditions.
+
+Actual DAC voltage must be verified under
+the connected subsystem load.
 
 ![MCC DAC1 configuration](MCC_03_DAC.png)
 
-*Figure 5. DAC1 output and voltage-reference configuration.*
+*Figure 5. DAC1 output and voltage references.*
+
 
 ## 5. UART Communication Configuration
 
@@ -85,19 +191,46 @@ UART is used for debugging only. Team communication
 uses the separate eight-pin parallel interface.
 
 ![Final UART Configuration](MCC_UART_Final.png)
+*Figure 6. Final UART1 configuration for USB CDC monitoring.*
+
+
 ## 6. PWM Buzzer Control
 
-The **16-bit PWM1** peripheral is enabled and assigned to **RC4 (BUZZER_ENABLE)**, which controls the ULN2003A buzzer driver. The screenshots show the PWM clock sourced from **FOSC (64 MHz)**, with **left-aligned mode** and a requested output frequency of **4 kHz**.
+The 16-bit PWM1 peripheral generates the
+control signal for the ULN2003A buzzer driver
+through RC4 (BUZZER_ENABLE).
 
-The displayed initial duty cycle is **0%**, so firmware must set an appropriate duty cycle when an audible warning is required. Actual buzzer output will be verified during hardware testing.
+| Parameter | Configuration |
+| --- | --- |
+| Peripheral | 16-bit PWM1 |
+| Output Pin | RC4 |
+| Clock Source | FOSC (64 MHz) |
+| Alignment | Left-aligned |
+| PWM Frequency | 4 kHz |
+| PWM Period | 250 us |
+| Initial Duty Cycle | 0% |
+| Warning Duty Cycle | Approximately 50% |
+
+The application firmware enables the PWM output
+during warning conditions and disables it
+during normal operation.
+
+The buzzer circuit was successfully operated
+during hardware verification.
+
+Subsequent physical damage to the JP1 connector
+affected the reliability of the control signal
+connection between the microcontroller and
+the ULN2003A driver.
 
 ![MCC 16-bit PWM clock configuration](MCC_05_PWM1.png)
 
-*Figure 7. PWM1 enable, clock source, and prescaler settings.*
+*Figure 7. PWM1 clock configuration.*
 
 ![MCC 16-bit PWM frequency and duty cycle](MCC_05_PWM2.png)
 
-*Figure 8. PWM1 frequency, alignment, and initial duty-cycle settings.*
+*Figure 8. PWM1 frequency and initial duty cycle.*
+
 
 ## 7. Build Verification
 
@@ -106,16 +239,41 @@ The MPLAB X output shows **BUILD SUCCESSFUL**, indicating that the project compi
 ![MPLAB X successful build output](MCC_06_Build_Success.png)
 
 *Figure 9. Successful MPLAB X project build.*
+The Revision B application firmware was also
+executed on the physical Curiosity Nano,
+with subsystem status information monitored
+through PuTTY.
 
-## 8. Next Steps
 
-Before system-level verification, the following work remains:
+## 8. Final Configuration and Verification Summary
 
-1. Confirm that the generated MCC pin assignments match the final KiCad Rev C schematic.
-2. Test the E-Stop, Start/Pause button, LEDs, and debugging signals with the physical hardware.
-3. Verify ADC measurements on RA0 and RA1, including any software-controlled channel switching.
-4. Verify the RA2 DAC speed-command voltage and the RC4 PWM buzzer output.
-5. Test UART communication and the team's final 8-pin interface definitions.
+| Function | Configuration / Verification Status |
+| --- | --- |
+| System Clock | Configured at 64 MHz |
+| GPIO | Configured for user controls and team interface |
+| ADCC | Configured for RA0 and RA1 |
+| DAC1 | Software-limited speed command through RA2 |
+| UART1 | Successfully demonstrated through PuTTY |
+| PWM1 | Buzzer operation previously demonstrated |
+| MPLAB X Build | Successful |
+| JP1 Connector | Physical damage affects connection reliability |
+| Team Integration | Full interface verification not documented |
 
-**Status:** MCC configuration and build verified by screenshots; physical operation and team integration remain to be tested.
+The MCC configuration supports the application
+firmware and the documented subsystem architecture.
 
+Firmware execution and UART monitoring have
+been demonstrated on the physical hardware.
+
+The buzzer also operated successfully before
+physical damage occurred at the JP1 connector.
+
+Remaining limitations include connector reliability,
+electrical interface measurements, and complete
+system-level verification.
+
+## Resources
+
+- [Microcontroller Code](../08%20Microcontroller%20Code/index.md)
+- [Schematic Design](../04-Schematic/schematic.md)
+- [PCB Design](../07-PCB-Design/index.md)
