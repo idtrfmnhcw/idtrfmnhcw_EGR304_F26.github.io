@@ -15,7 +15,7 @@ The schematic has been reorganized using descriptive net labels to improve reada
 
 ## Complete Schematic — Revision C
 
-![User Controls and Safety Schematic RevB](Schematic_RevC.png)
+![User Controls and Safety Schematic Rev C](Schematic_RevC.png)
 
 **Figure 1:** Revised schematic of the User Controls and Safety Subsystem, including the updated buzzer driver and reorganized signal connections.
 
@@ -24,17 +24,31 @@ The schematic has been reorganized using descriptive net labels to improve reada
 
 ## Circuit Architecture
 
+
 ### 1. Power Regulation
 
-The circuit receives an external 9–12 V DC supply through J1, a barrel jack connector.
+The subsystem is designed to receive a nominal
+9 V DC input through the J1 barrel jack connector.
 
-F1 provides overcurrent protection, while U2, an L7805 linear voltage regulator, generates the regulated +5V_EXT supply rail.
+F1 provides overcurrent protection, while U2
+(L7805CV) regulates the external input voltage
+to generate the +5V_EXT supply rail.
 
-C1, C2, and C3 provide input and output filtering to improve voltage stability.
+C1, C2, and C3 provide input and output filtering
+to improve voltage stability.
 
-The PIC18F57Q43 Curiosity Nano is powered through its USB connection, while the external circuitry uses the regulated +5V_EXT supply. The two circuits share a common ground reference.
+The PIC18F57Q43 Curiosity Nano is powered through
+USB, while the external buzzer circuit receives
+power from the regulated +5V_EXT rail.
 
-The final fuse rating, regulator thermal performance, and power consumption will be verified during hardware implementation.
+The two power circuits share a common ground,
+while their positive supply rails remain separate.
+
+The power requirements and regulator thermal
+considerations are documented in the
+[Power Budget](../05-Power-Budget/Power-Budget.md)
+section.
+
 
 ### 2. Microcontroller
 
@@ -84,21 +98,49 @@ The green LED is controlled through RB2, while the red LED is controlled through
 
 An additional debug LED is connected through RF2 to support circuit testing and troubleshooting.
 
+
+
 ### 6. ULN2003A Buzzer Driver
 
-The original buzzer circuit used an individual 2N3904 transistor. Following instructor feedback, the circuit was updated to use a ULN2003A Darlington driver IC.
+The original buzzer circuit used a 2N3904 transistor.
+Following instructor feedback, the design was updated
+to use a ULN2003A Darlington driver IC.
 
-The microcontroller generates the BUZZER_ENABLE control signal through RC4.
+The PIC18F57Q43 generates a 4 kHz PWM control
+signal through RC4 using the PWM1 peripheral.
 
-JP1 provides a connection between the control signal and the first input channel of U3.
+JP1 connects the BUZZER_ENABLE signal to the
+first input channel of the ULN2003A.
 
-The corresponding ULN2003A output channel provides low-side switching for the buzzer.
+The corresponding output channel provides
+low-side switching for the CPT-1407-5TH passive
+piezoelectric buzzer.
 
-The input circuitry includes a pull-down resistor to establish a defined logic state when the control signal is disconnected.
+The buzzer circuit uses the external regulated
+5 V supply.
 
-Unused input channels are also connected to a defined LOW state.
+A pull-down resistor establishes a defined logic
+state when the control signal is disconnected.
+Unused driver inputs are also held LOW.
 
-The final buzzer drive method, operating voltage, and audible output will be verified against the selected component's datasheet during hardware testing.
+#### Hardware Verification
+
+The buzzer circuit was successfully operated
+during hardware testing, demonstrating the
+functionality of the PWM control and ULN2003A
+driver circuit.
+
+However, the JP1 connector pin was subsequently
+damaged by accidental physical impact, resulting
+in an unreliable electrical connection.
+
+The current limitation is associated with physical
+connector damage rather than a demonstrated
+failure of the original buzzer circuit design.
+
+[ULN2003A Datasheet](https://www.ti.com/lit/ds/symlink/uln2003a.pdf)
+
+[CPT-1407-5TH Datasheet](https://www.sameskydevices.com/product/resource/cpt-1407-5th.pdf)
 
 
 ### 7. Team Communication
@@ -128,16 +170,22 @@ The digital signals communicate operating commands and system status. The analog
 
 The final signal definitions and connector assignments must remain consistent with the team connection table.
 
+
 #### UART Communication
 
-J3 and J4 provide additional UART communication connections for debugging and subsystem communication.
+The subsystem includes physical UART connection
+points and an onboard USB CDC debugging interface.
 
-| Signal | PIC Pin | Direction | Function |
-|---|---|---|---|
-| UART_TX | RC2 | Output | Transmits serial data. |
-| UART_RX | RC3 | Input | Receives serial data. |
+| Interface | TX Pin | RX Pin | Purpose |
+| --- | --- | --- | --- |
+| J3 / J4 | RC2 | RC3 | Original PCB UART connections |
+| USB CDC | RF0 | RF1 | Active UART1 debugging interface |
 
-The UART1 peripheral is configured with the following parameters:
+The final firmware uses RF0 and RF1 for serial
+monitoring through the Curiosity Nano's onboard
+USB CDC interface.
+
+UART1 is configured as follows:
 
 - Baud rate: 9600 bps
 - Data bits: 8
@@ -145,16 +193,17 @@ The UART1 peripheral is configured with the following parameters:
 - Stop bits: 1
 - Hardware flow control: None
 
-UART communication and the J2 digital/analog interface are separate communication methods.
+PuTTY is used to monitor subsystem operating
+states, ADC measurements, DAC commands,
+and digital interface signals.
 
-The original PCB UART connectors J3 and J4 are routed
-to RC2 and RC3.
+The original PCB connections to RC2 and RC3
+remain unchanged.
 
-The final firmware uses RF0 and RF1 for UART debugging
-through the Curiosity Nano's onboard USB CDC interface.
+The active team communication interface is J2,
+which uses digital and analog signals independently
+of the UART debugging interface.
 
-This change is implemented in firmware and MCC.
-The original PCB routing remains unchanged.
 
 #### MCC Configuration Reference
 
@@ -198,44 +247,91 @@ The following table summarizes the major functions implemented by the User Contr
 | Debug LED | D3 | RF2 | Supports hardware and firmware testing. |
 | Buzzer Driver | U3, JP1, BZ1 | RC4 | Generates an audible warning using PWM control. |
 | Team Communication | J2 | RD0-RD4, RA1, RA2 | Exchanges commands and feedback with other subsystems. |
-| UART Communication | J3, J4 | RC2, RC3 | Provides serial communication and debugging. |
+| UART Connections | J3, J4 | RC2, RC3 | Original PCB serial connection points. |
+| USB CDC Debugging | Curiosity Nano | RF0, RF1 | Active UART1 monitoring through PuTTY. |
 | Debug Input | SW3 | RE0 | Provides an additional hardware test input. |
 | Expansion Interface | J5 | Spare GPIO | Provides additional connection points. |
 
 The hardware verification process evaluates the implementation of these functional blocks on the fabricated PCB.
 
+
+#### Test Point Summary
+
+PCB Revision A.1 includes eight test-point
+locations for electrical measurements and
+subsystem troubleshooting.
+
+| Reference | Signal | Function |
+| --- | --- | --- |
+| TP1 | VIN_FUSED | Fused input voltage |
+| TP2 | +5V_EXT | Regulated external 5 V |
+| TP3 | GND | Ground reference |
+| TP4 | GND | Ground reference |
+| TP5 | START_PAUSE | User control signal |
+| TP6 | POT_ADC | Speed potentiometer voltage |
+| TP7 | GRIP_FORCE | Grip-force feedback voltage |
+| TP8 | SPEED_SET | DAC speed command voltage |
+
+TP7 was added in PCB Revision A.1 to improve
+access to the grip-force feedback signal.
+
+These test points support power verification,
+signal measurements, and hardware troubleshooting.
+
+
 For detailed peripheral configurations, refer to the [MCC Configuration](../06-MCC-Configuration/index%20%281%29.md) page.
 
 
-## Design Revision
 
-**Revision A:** Initial schematic using a 2N3904 transistor for buzzer switching.
+## Design Revision History
 
-**Revision B:** Updated buzzer driver using a ULN2003A driver IC in response to instructor feedback.
+| Revision | Design Changes |
+| --- | --- |
+| Schematic Rev A | Initial design using a 2N3904 transistor for buzzer switching. |
+| Schematic Rev B | Replaced the transistor driver with the ULN2003A driver IC. |
+| Schematic Rev C | Improved schematic organization, net labels, and functional circuit separation. |
+| PCB Rev A.1 | Added TP7 for grip-force feedback measurement. |
+| Firmware Rev B | Updated peripheral configuration, UART debugging, and subsystem control logic. |
 
-**Revision C:** Reorganized the schematic using descriptive net labels, separated functional circuit blocks, and clarified microcontroller signal connections to improve readability and maintainability.
+Schematic Revision C passed the KiCad Electrical
+Rules Check (ERC).
 
-The revised schematic has passed KiCad Electrical Rules Check (ERC).
+The revised design supports PCB implementation,
+hardware debugging, and subsystem integration.
 
 
 ## Hardware Implementation Status
 
-The PCB has been manufactured, and component assembly and individual subsystem hardware verification are in progress.
+The subsystem PCB has been manufactured and
+assembled for hardware and firmware verification.
 
-The schematic serves as the reference for component installation, power measurements, signal tracing, and microcontroller configuration.
+The schematic serves as the reference for component
+installation, power measurements, signal tracing,
+and microcontroller configuration.
 
-The hardware verification process includes:
+The verification process includes:
 
-- Power supply verification
+- External power supply verification
 - Microcontroller programming
-- GPIO input and output testing
+- Emergency-stop and Start/Pause testing
+- Status LED testing
 - ADC and DAC verification
 - PWM buzzer testing
+- UART monitoring through PuTTY
 - Team interface verification
 
-Any hardware modifications identified during assembly and testing will be reflected in the schematic and PCB documentation.
+The schematic, PCB layout, and firmware
+documentation provide the design references
+for subsystem implementation and troubleshooting.
 
-Detailed hardware verification results are documented on the [PCB Design](../07-PCB-Design/index.md) page.
+Detailed test results and remaining hardware
+limitations are documented in the
+[PCB Design](../07-PCB-Design/index.md) section.
+
+The application firmware is documented in the
+[Microcontroller Code](../08%20Microcontroller%20Code/index.md)
+section.
+
 
 
 ## Resources
