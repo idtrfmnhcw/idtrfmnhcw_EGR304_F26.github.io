@@ -7,116 +7,194 @@ title: Power Budget
 
 ## Overview
 
-The power budget evaluates the electrical power
-requirements of the User Controls & Safety subsystem
-based on Schematic Revision C and PCB Revision A.1.
+This power budget evaluates the electrical
+power requirements of the User Controls
+& Safety subsystem based on Schematic
+Revision C and PCB Revision A.1.
 
-The subsystem uses two separate power rails:
+The subsystem uses two separate positive
+supply rails with a common ground.
 
-- USB power for the PIC18F57Q43 Curiosity Nano
-  and associated control circuitry.
-- An external 9 V DC supply regulated to 5 V
-  through the L7805CV for the buzzer circuit.
+USB power supplies the Curiosity Nano
+and associated control circuitry.
 
-Both power circuits share a common ground,
-while their positive supply rails remain separate.
+An external 9 V DC supply is regulated
+to 5 V through the L7805CV for the
+buzzer circuit.
+
+All calculations are design estimates
+rather than measured electrical results.
 
 ## 1. Power Distribution
 
-| Power Rail | Voltage | Main Loads |
+| Power Rail | Nominal Voltage | Main Loads |
 | --- | --- | --- |
-| USB | 5 V | Microcontroller, LEDs, potentiometer, GPIO, ADC, DAC |
-| External Input | 9 V | L7805CV voltage regulator |
-| External Regulated Output | 5 V | Buzzer load circuit |
+| USB Input | 5 V | Curiosity Nano development board |
+| Nano Target (VTG) | 3.3 V or 5 V scenario | MCU and user-control circuitry |
+| External Input | 9 V | L7805CV regulator |
+| External Regulated Output | 5 V | Buzzer circuit |
 
-## 2. Power Budget Calculations
+The USB input voltage and Nano target
+voltage must be distinguished.
 
-### Component and Power Rail Analysis
+The revised power budget evaluates both
+3.3 V and 5 V target-voltage scenarios
+because the actual target voltage has
+not been recorded in the individual
+measurement documentation.
 
-![Power Budget Page 1](budgetPg1.png)
+## 2. Design Inputs
 
-### USB Power Rail
+![Power Budget Design Inputs](budgetPg1.png)
 
-![Power Budget Page 2](budgetPg2.png)
+*Figure 1. Design parameters and assumptions.*
 
-The revised design uses 1 kOhm LED
-current-limiting resistors.
+| Parameter | Value |
+| --- | --- |
+| Microcontroller | PIC18F57Q43 |
+| System Clock | 64 MHz |
+| LED Resistance | 1 kOhm |
+| LED Forward Voltage | 2 V (assumed) |
+| LED Quantity | 3 |
+| Potentiometer | 10 kOhm |
+| Buzzer | CPT-1407-5TH |
+| Buzzer Driver | ULN2003A |
+| Voltage Regulator | L7805CV |
+| Current Design Margin | 25% |
 
-Assuming an LED forward voltage of 2 V:
+The original 330-ohm LED resistance
+assumption has been replaced with
+the implemented 1 kOhm design value.
+
+The previously considered 910-ohm
+preload resistor is not installed
+on PCB Revision A.1 and is excluded
+from the final calculations.
+
+## 3. Nano Target Power Budget
+
+![Nano Target Power Budget](budgetPg2.png)
+
+*Figure 2. Estimated target-rail loads
+under two voltage scenarios.*
+
+### LED Current
+
+The estimated LED current is:
 
 $$
-I_{LED}=\frac{5-2}{1000}=3\text{ mA}
+I_{LED}=\frac{V_{TG}-V_F}{R_{LED}}
 $$
 
-For three simultaneously active LEDs:
+For a nominal 3.3 V target voltage:
 
 $$
-I_{LED,total}\approx9\text{ mA}
+I_{LED}=\frac{3.3-2}{1000}
+=1.3\text{ mA}
 $$
 
-The 10 kOhm speed-control potentiometer
-has an estimated current consumption of:
+For a nominal 5 V target voltage:
 
 $$
-I_{POT}=\frac{5}{10000}=0.5\text{ mA}
+I_{LED}=\frac{5-2}{1000}
+=3\text{ mA}
 $$
 
-The complete USB power budget also includes
-the microcontroller development board,
-GPIO loads, pull-up resistors, driver input
-current, and connected interface loads.
+### Potentiometer Current
 
-### External Power Source
+$$
+I_{POT}=\frac{V_{TG}}{10000}
+$$
 
-![Power Budget Page 3](budgetPg3.png)
+The estimated potentiometer current
+is 0.33 mA at 3.3 V and 0.5 mA at 5 V.
 
-The external power circuit uses the L7805CV
-to regulate the nominal 9 V DC input to 5 V.
+### Target-Rail Current Summary
 
-The selected CPT-1407-5TH passive piezoelectric
-buzzer has a specified current rating of
+| Load | 3.3 V VTG | 5 V VTG |
+| --- | --- | --- |
+| PIC Current Estimate | 20 mA | 20 mA |
+| Three LEDs | 3.9 mA | 9 mA |
+| Potentiometer | 0.33 mA | 0.5 mA |
+| ULN2003A Input Allowance | 2 mA | 2 mA |
+| Estimated Subtotal | 26.23 mA | 31.50 mA |
+| With 25% Margin | 32.79 mA | 39.38 mA |
+
+The PIC and ULN2003A current values
+are provisional budget assumptions.
+
+Additional pull-up, interface, and
+debugger loads must be included when
+their current requirements are established.
+
+These values do not represent the
+complete measured USB input current.
+
+## 4. External 5 V Power Budget
+
+![External Power Budget](budgetPg3.png)
+
+*Figure 3. External regulated power
+supply calculations.*
+
+The external power circuit uses a
+nominal 9 V DC supply and an L7805CV
+linear voltage regulator.
+
+The CPT-1407-5TH passive piezoelectric
+buzzer has a reference current of
 5 mA under its rated drive conditions.
 
-Actual supply current depends on the PWM
-waveform, duty cycle, and driver circuit.
+The actual current depends on the
+PWM waveform and driver circuit.
 
-### Current Safety Margin
-
-A 25% current design margin is applied
-to the estimated load current.
+The illustrative output current,
+including a 25% margin, is:
 
 $$
-I_{design}=1.25I_{estimated}
+I_{OUT}=5(1.25)=6.25\text{ mA}
 $$
 
-The safety margin provides additional capacity
-for load variations and component tolerances.
-
-## 3. Thermal Analysis
-
-![Thermal Analysis](thermalAnalysis.png)
-
-The L7805CV regulator power dissipation
-can be estimated using:
+Assuming a regulator quiescent
+current of 8 mA:
 
 $$
-P_D=(V_{IN}-V_{OUT})I_{OUT}+V_{IN}I_Q
+I_{IN}=6.25+8
+=14.25\text{ mA}
 $$
 
-where:
+| Parameter | Estimated Value |
+| --- | --- |
+| Input Voltage | 9 V |
+| Output Voltage | 5 V |
+| Buzzer Reference Current | 5 mA |
+| Dedicated Preload Current | 0 mA |
+| Output Design Current | 6.25 mA |
+| Regulator Quiescent Current | 8 mA |
+| Estimated Input Current | 14.25 mA |
+| Estimated Input Power | 0.12825 W |
+| Estimated Output Power | 0.03125 W |
 
-- VIN = regulator input voltage
-- VOUT = regulated output voltage
-- IOUT = output load current
-- IQ = regulator quiescent current
+These values are illustrative design
+estimates and require physical
+measurement for final confirmation.
 
-For a nominal 9 V input, 5 V output,
-an illustrative 5 mA load with a 25%
-design margin, and 8 mA quiescent current:
+## 5. Thermal Analysis
+
+![L7805CV Thermal Analysis](thermalAnalysis.png)
+
+*Figure 4. Estimated regulator
+power dissipation.*
+
+The regulator power dissipation
+is estimated using:
 
 $$
-I_{OUT}=1.25(5)=6.25\text{ mA}
+P_D=(V_{IN}-V_{OUT})I_{OUT}
++V_{IN}I_Q
 $$
+
+Substituting the design assumptions:
 
 $$
 P_D=(9-5)(0.00625)+9(0.008)
@@ -126,70 +204,88 @@ $$
 P_D=0.097\text{ W}
 $$
 
-This example indicates relatively low regulator
-power dissipation under the assumed loading.
+| Parameter | Value |
+| --- | --- |
+| Load-Related Dissipation | 0.025 W |
+| Quiescent Dissipation | 0.072 W |
+| Total Estimated Dissipation | 0.097 W |
 
-Actual thermal performance depends on the
-connected load and operating conditions.
+The estimated dissipation is relatively
+low under the assumed loading conditions.
 
-## 4. Hardware Verification and Limitations
+Actual junction temperature requires
+the applicable thermal resistance,
+mounting conditions, and ambient
+temperature.
 
-The buzzer circuit was successfully operated
-during hardware testing.
+No measured temperature is reported.
 
-Subsequent physical damage to the JP1
-connector affected the reliability of the
-buzzer control signal connection.
+## 6. DAC Voltage Considerations
 
-The connector damage is a mechanical
-hardware limitation and does not establish
-a power supply failure.
+The final Revision B firmware limits
+the maximum DAC code to 163.
 
-The L7805CV datasheet specifies a minimum
-load current of 5 mA for regulation.
+The ideal maximum DAC voltage is:
 
-Since the revised design does not include
-a dedicated preload resistor, the regulated
-output should also be evaluated when the
-buzzer is inactive.
+$$
+V_{DAC,max}=\frac{163}{256}V_{REF}
+$$
 
-The calculations presented here are design
-estimates rather than measured current
-or temperature results.
+| DAC Reference | Ideal Maximum Output |
+| --- | --- |
+| 3.3 V | 2.101 V |
+| 5 V | 3.184 V |
 
-## 5. Conclusions
+The actual DAC output depends on
+the configured reference voltage
+and connected electrical load.
 
-The subsystem uses separate USB and external
-power rails to support the microcontroller,
-user interface, and audible warning circuit.
+The firmware voltage limit does
+not provide digital level shifting.
 
-The estimated loads indicate relatively
-low power consumption.
+## 7. Hardware Verification and Limitations
 
-The L7805CV is suitable in principle for
-the nominal 9 V to 5 V conversion, subject
-to minimum-load and thermal requirements.
+The original buzzer circuit successfully
+operated during functional verification.
 
-A 25% current design margin is included
-to account for expected load variations.
+Subsequent accidental damage to JP1
+affected the physical connection
+of the buzzer control signal.
 
-Future improvements include verification
-of idle-state voltage regulation, measured
-power consumption, and improved mechanical
-protection of the buzzer connector.
+The regulator datasheet specifies
+a minimum load current of 5 mA
+for its regulation specifications.
+
+PCB Revision A.1 does not include
+a dedicated preload resistor.
+
+Idle-state regulation, actual current
+consumption, and regulator temperature
+remain to be quantitatively verified.
+
+## 8. Conclusion
+
+The subsystem uses separate USB
+and external regulated power domains.
+
+A 25% current design margin is applied
+to the estimated component loads.
+
+The revised power budget accounts for
+the implemented 1 kOhm LED resistors,
+three status LEDs, and the original
+ULN2003A buzzer driver.
+
+Hardware Version 2.0 improvements
+are documented separately and are
+not included in this power budget.
 
 ## Resources
 
-The following files document the original
-power budget calculations and revised
-component selections.
-
-- [Preliminary Power Budget PDF](EGR304_Power_Budget_Preliminary.pdf)
-- [Revised Power Budget Excel](EGR304_Power_Budget_RevC_ULN2003A.xlsx)
+- [Final Power Budget Excel](EGR304_Power_Budget_RevC_ULN2003A.xlsx)
+- [Preliminary Power Budget PDF — Historical Reference](EGR304_Power_Budget_Preliminary.pdf)
 - [L7805CV Datasheet](https://www.st.com/resource/en/datasheet/l78.pdf)
+- [ULN2003A Datasheet](https://www.ti.com/lit/ds/symlink/uln2003a.pdf)
 - [CPT-1407-5TH Datasheet](https://www.sameskydevices.com/product/resource/cpt-1407-5th.pdf)
-
-The original calculation images are retained
-as design references. The revised calculations
-and limitations are documented on this page.
-
+- [Schematic Revision C](../04-Schematic/schematic.md)
+- [PCB Revision A.1](../07-PCB-Design/index.md)
