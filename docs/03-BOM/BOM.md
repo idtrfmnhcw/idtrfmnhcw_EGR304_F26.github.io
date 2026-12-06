@@ -78,9 +78,27 @@ paid during prototype development.
 
 ## Part 2 — Bill of Materials (Image)
 
-![BOM RevC screenshot](EGR304_BOM_RevC.png)
+![Final BOM Rev C](EGR304_BOM_RevC.png)
 
-*Figure 1. Screenshot of the same RevC BOM.*
+*Figure 1. Updated bill of materials for
+Schematic Revision C and PCB Revision A.1.*
+
+| Parameter | Value |
+| --- | --- |
+| Component Categories | 29 |
+| Total Listed Quantity | 45 |
+| Test Points | TP1-TP8 |
+| Estimated Catalogue Cost | $82.29 |
+
+The estimated cost includes eight optional
+physical test points and the external
+9 V DC adapter.
+
+Manufacturer information, vendor links,
+datasheets, and editable cost calculations
+are provided in the Excel workbook.
+
+- [Download Final BOM Excel](EGR304_BOM_RevC.xlsx)
 
 
 ## Final BOM Review
@@ -123,4 +141,3 @@ hardware revisions.
 For additional design information, refer to
 the [Component Selection](../02-Component-Selection/Component-Selection.md)
 and [PCB Design](../07-PCB-Design/index.md) sections.
-.
