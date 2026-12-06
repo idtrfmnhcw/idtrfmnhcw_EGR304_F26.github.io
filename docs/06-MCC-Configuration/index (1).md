@@ -158,6 +158,14 @@ $$
 V_{DAC}=\frac{DAC_{code}}{256}V_{REF}
 $$
 
+The calculated maximum DAC output is
+3.184 V with a nominal 5 V reference,
+or 2.101 V with a 3.3 V reference.
+
+The actual output depends on the
+configured Nano target voltage and
+connected electrical load.
+
 The software speed-command limit is set
 to a nominal 3.2 V to provide margin below
 the team's 3.3 V speed-command limit.
@@ -261,7 +269,7 @@ through PuTTY.
 | PWM1 | Buzzer operation previously demonstrated |
 | MPLAB X Build | Successful |
 | JP1 Connector | Physical damage affects connection reliability |
-| Team Integration | Full interface verification not documented |
+| Team Communication | Digital and analog signal transmission and reception verified |
 
 The MCC configuration supports the application
 firmware and the documented subsystem architecture.
