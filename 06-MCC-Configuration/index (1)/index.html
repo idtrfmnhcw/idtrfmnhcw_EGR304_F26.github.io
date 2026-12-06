@@ -1650,6 +1650,12 @@ DAC_{code}\approx\frac{ADC}{4095}\times163
 <div class="arithmatex">\[
 V_{DAC}=\frac{DAC_{code}}{256}V_{REF}
 \]</div>
+<p>The calculated maximum DAC output is
+3.184 V with a nominal 5 V reference,
+or 2.101 V with a 3.3 V reference.</p>
+<p>The actual output depends on the
+configured Nano target voltage and
+connected electrical load.</p>
 <p>The software speed-command limit is set
 to a nominal 3.2 V to provide margin below
 the team's 3.3 V speed-command limit.</p>
@@ -1784,8 +1790,8 @@ through PuTTY.</p>
 <td>Physical damage affects connection reliability</td>
 </tr>
 <tr>
-<td>Team Integration</td>
-<td>Full interface verification not documented</td>
+<td>Team Communication</td>
+<td>Digital and analog signal transmission and reception verified</td>
 </tr>
 </tbody>
 </table>
